@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f5c">
+<title>Arpana Jan Seva Kendra – Free Online Tools & Jan Seva Services | Biyawani, Nalanda (Bihar)</title>
+<meta name="description" content="Arpana Jan Seva Kendra: free online tools (Photo Resizer, PDF Merge, QR Code, Age Calculator) and Jan Seva services like PAN, Aadhaar, Voter ID, Jati, Niwas, Aay. Hindi + English. आपकी सभी डिजिटल जरूरतों का एक ही समाधान।">
+<meta name="keywords" content="Arpana Jan Seva Kendra, online tools, photo resizer, PDF merge, Jan Seva Kendra Nalanda, Biyawani">
+<meta property="og:title" content="Arpana Jan Seva Kendra – Digital Seva • Online Tools">
+<meta property="og:description" content="Free online tools and Jan Seva services in one place.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --navy:#0a1f5c;--blue:#1646d6;--blue-d:#0d2f9e;--red:#e32b2b;--gold:#ffc21a;
+  --bg:#f3f6fc;--card:#fff;--text:#14213d;--muted:#5b6780;--line:#dde4f2;
+  --r:0.875rem;--sh:0 0.375rem 1.25rem rgba(10,31,92,.08);
+  --font:"Noto Sans Devanagari","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.25rem;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:0.375rem}
+.i{width:1em;height:1em;fill:currentColor;flex:none;display:inline-block;vertical-align:-.14em}
+.wrap{max-width:75rem;margin:auto;padding:0 clamp(0.875rem,3vw,1.5rem)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.topbar{background:var(--navy);color:#fff;font-size:.84rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:0.5rem 1.125rem;flex-wrap:wrap;padding-top:0.4375rem;padding-bottom:0.4375rem}
+.topbar .row{display:flex;gap:0.375rem 1.125rem;align-items:center;flex-wrap:wrap}
+.topbar a{display:inline-flex;align-items:center;gap:0.375rem;opacity:.95}
+.topbar a:hover{opacity:1;text-decoration:underline}
+.soc{display:flex;gap:0.375rem}
+.soc a{width:1.625rem;height:1.625rem;border-radius:0.4375rem;justify-content:center;font-size:.9rem;color:#fff}
+.soc a:hover{text-decoration:none;transform:translateY(-1px)}
+.s-yt{background:#e62117}.s-ig{background:linear-gradient(45deg,#f9a03f,#d6249f,#5851db)}.s-fb{background:#1877f2}.s-tg{background:#229ed9}
+
+/* header */
+.hdr{background:#fff;box-shadow:0 2px 0.75rem rgba(10,31,92,.08);position:sticky;top:0;z-index:50}
+.hdr .wrap{display:flex;align-items:center;gap:0.875rem;min-height:4.5rem}
+.brand{display:flex;align-items:center;gap:0.75rem;min-width:0}
+.logo{width:3.25rem;height:3.25rem;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none;letter-spacing:.2px}
+.brand b{display:block;font-size:clamp(1.15rem,3vw,1.85rem);line-height:1.1;color:var(--navy);font-weight:800;white-space:nowrap}
+.brand b span{color:var(--red)}
+.brand small{display:block;font-size:.76rem;font-weight:600;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{margin-left:auto;display:flex;gap:0.375rem;align-items:center}
+.nav>a,.dd>button{display:inline-flex;align-items:center;gap:0.375rem;padding:0.5625rem 1rem;border:1px solid var(--line);border-radius:1.875rem;background:#fff;color:var(--text);font-weight:600;font-size:.9rem;white-space:nowrap}
+.nav>a:hover,.dd>button:hover{border-color:var(--blue);color:var(--blue)}
+.nav a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.nav a.cta{background:var(--gold);border-color:var(--gold);color:#241a00;font-weight:700}
+.nav a.cta:hover{color:#241a00;filter:brightness(.96)}
+.dd{position:relative}
+.dd>button .i:last-child{transition:transform .15s}
+.dd.open>button .i:last-child{transform:rotate(180deg)}
+.menu{display:none;position:absolute;top:calc(100% + 0.5rem);left:0;min-width:14.375rem;background:#fff;border:1px solid var(--line);border-radius:0.75rem;box-shadow:0 0.875rem 2.125rem rgba(10,31,92,.18);padding:0.375rem;z-index:60}
+.dd.open .menu{display:block}
+.menu a{display:flex;align-items:center;gap:0.625rem;padding:0.5625rem 0.75rem;border-radius:0.5rem;font-size:.9rem;font-weight:600}
+.menu a:hover{background:#eef3ff;color:var(--blue)}
+.menu .i{color:var(--blue);font-size:1.1rem}
+.burger{display:none;margin-left:auto;width:2.875rem;height:2.875rem;border:1px solid var(--line);border-radius:0.75rem;background:#fff;color:var(--navy);font-size:1.6rem;align-items:center;justify-content:center}
+
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;padding:clamp(1.875rem,5vw,3.5rem) 0 clamp(4rem,8vw,6rem);
+  background:radial-gradient(circle at 85% 20%,rgba(120,160,255,.45),transparent 45%),linear-gradient(115deg,#09228a,#1646d6 60%,#2f63f0)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.4px);background-size:1.375rem 1.375rem;opacity:.5;pointer-events:none}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3rem;background:var(--bg);clip-path:ellipse(75% 100% at 50% 100%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:1.75rem;align-items:center}
+.hero h1{margin:0;font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:700}
+.hero h1 em{display:block;font-style:normal;color:var(--gold);font-size:clamp(2.1rem,6.4vw,3.6rem);line-height:1.08;font-weight:800;letter-spacing:-.5px}
+.hero h2{margin:0.75rem 0 0.25rem;font-size:clamp(1.15rem,3vw,1.75rem);font-weight:700;line-height:1.3}
+.hero p{margin:0 0 1.25rem;font-weight:600;opacity:.95}
+.search{display:flex;background:#fff;border:3px solid #cfe0ff;border-radius:3.125rem;padding:0.25rem;max-width:38.75rem;box-shadow:0 0.625rem 1.625rem rgba(0,0,20,.25)}
+.search label{display:flex;align-items:center;flex:1;min-width:0;padding-left:0.875rem;color:var(--blue);font-size:1.3rem}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:0.6875rem 0.625rem;font:inherit;font-size:.98rem;color:var(--text)}
+.search input:focus{outline:none}
+.search button{border:0;background:var(--blue);color:#fff;font-weight:700;padding:0 1.625rem;border-radius:3.125rem;min-height:2.75rem}
+.search button:hover{background:var(--blue-d)}
+.search:focus-within{box-shadow:0 0 0 3px var(--gold),0 0.625rem 1.625rem rgba(0,0,20,.25)}
+.checks{display:flex;gap:0.5rem 1.375rem;flex-wrap:wrap;margin-top:1.125rem;font-size:.9rem;font-weight:600}
+.checks span{display:inline-flex;align-items:center;gap:0.4375rem}
+.checks .i{color:#35d26a;font-size:1.25rem;background:#fff;border-radius:50%}
+.art{position:relative;min-height:18.125rem;display:grid;place-items:center}
+.art svg.lap{width:min(100%,26.875rem);height:auto;filter:drop-shadow(0 1.5rem 1.875rem rgba(0,0,30,.35))}
+.tile{position:absolute;width:3.5rem;height:3.5rem;border-radius:1rem;background:#fff;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 0.625rem 1.375rem rgba(0,0,30,.28)}
+.t1{top:2%;left:4%;color:#2a7be4;transform:rotate(-8deg)}
+.t2{top:-2%;left:40%;color:#e02424;transform:rotate(6deg)}
+.t3{top:4%;right:6%;color:#14316e;transform:rotate(8deg)}
+.t4{bottom:8%;right:0;color:#12a150;transform:rotate(-6deg)}
+.t5{bottom:10%;left:0;color:#c026d3;transform:rotate(7deg)}
+
+/* section heads */
+.shead{text-align:center;margin:2.25rem 0 1.25rem}
+.shead h2,.lhead h2{margin:0;color:var(--navy);font-size:clamp(1.3rem,3vw,1.75rem);display:inline-flex;align-items:center;gap:0.625rem}
+.shead h2:before,.shead h2:after{content:"";width:2.125rem;height:2px;background:var(--red);border-radius:2px}
+.shead p,.lhead p{margin:0.25rem 0 0;color:var(--muted);font-weight:600}
+.lhead{display:flex;justify-content:space-between;align-items:flex-end;gap:0.75rem;flex-wrap:wrap;margin:2.5rem 0 1rem}
+.lhead h2{gap:0.5rem}
+.lhead h2 .i{color:#f06a1a}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;background:var(--blue);color:#fff;font-weight:700;padding:0.6875rem 1.25rem;border-radius:0.75rem;font-size:.92rem;min-height:2.75rem;border:0}
+.btn:hover{background:var(--blue-d)}
+.btn .i{font-size:1.05rem}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:0.75rem}
+.cat{--c:#1646d6;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 0.5rem 0.875rem;text-align:center;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column;align-items:center;gap:0.5rem}
+.cat:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 0.875rem 1.75rem rgba(10,31,92,.14)}
+.cat .ic{width:3.5rem;height:3.5rem;border-radius:1rem;display:grid;place-items:center;font-size:2rem;color:var(--c);background:#eef2ff;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.cat b{font-size:.9rem;line-height:1.25}
+.pill{display:inline-flex;align-items:center;gap:0.25rem;background:#e8efff;color:var(--blue-d);font-size:.74rem;font-weight:700;padding:0.3125rem 0.75rem;border-radius:1.25rem}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:0.875rem}
+.tool{--c:#1646d6;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.125rem 0.75rem 0.875rem;text-align:center;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;transition:transform .18s,box-shadow .18s}
+.tool:hover{transform:translateY(-4px);box-shadow:0 0.875rem 1.75rem rgba(10,31,92,.14)}
+.tool .ic{width:3.25rem;height:3.25rem;border-radius:0.875rem;display:grid;place-items:center;font-size:1.8rem;color:var(--c);background:#eef2ff;background:color-mix(in srgb,var(--c) 12%,#fff);margin-bottom:0.625rem}
+.tool b{font-size:.98rem;line-height:1.25}
+.tool small{color:var(--muted);font-size:.83rem;margin-top:2px}
+.tool .open{margin-top:0.75rem;display:inline-flex;align-items:center;justify-content:center;gap:0.375rem;background:var(--c);color:#fff;font-weight:700;font-size:.8rem;padding:0.5rem 1.125rem;border-radius:0.5rem;min-height:2.25rem}
+.tool .open:hover{filter:brightness(.92)}
+.nores{display:none;text-align:center;padding:1.25rem;color:var(--muted);font-weight:600;background:#fff;border:1px dashed var(--line);border-radius:var(--r);margin-top:0.875rem}
+
+/* two panels */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:1.125rem;margin:2.25rem 0 0.625rem}
+.panel{position:relative;border-radius:1.125rem;padding:clamp(1.125rem,3vw,1.625rem);border:1px solid var(--line);overflow:hidden;box-shadow:var(--sh)}
+.p1{background:linear-gradient(120deg,#e8f0ff,#fff 70%)}
+.p2{background:linear-gradient(120deg,#f0eaff,#fff 70%)}
+.panel h2{margin:0;color:var(--blue-d);font-size:1.5rem;display:flex;align-items:center;gap:0.625rem}
+.panel h2 .i{font-size:1.9rem;color:var(--navy)}
+.p2 h2 .i{color:#e0a000}
+.panel .sub{margin:2px 0 0.875rem;font-weight:600;color:var(--muted)}
+.panel ul{display:grid;gap:0.5625rem;font-weight:600;font-size:.94rem;margin-bottom:1.125rem}
+.p1 ul{grid-template-columns:1fr 1fr;max-width:30rem}
+.panel li{display:flex;align-items:center;gap:0.5rem}
+.panel li .i{color:#12a150;font-size:1.25rem}
+.docs{position:absolute;right:1rem;top:50%;transform:translateY(-50%);width:10.625rem;height:9.375rem;display:none}
+.doc{position:absolute;width:7rem;height:4.5rem;border-radius:0.625rem;background:#fff;border:1px solid var(--line);box-shadow:0 0.625rem 1.25rem rgba(10,31,92,.15);padding:0.5625rem 0.625rem;font-size:.62rem;font-weight:800;color:var(--navy);line-height:1.2}
+.doc:after{content:"";position:absolute;left:0.625rem;right:0.625rem;bottom:0.5625rem;height:1.5rem;border-radius:0.3125rem;background:repeating-linear-gradient(#e6ecf9 0 0.25rem,transparent 0.25rem 0.5rem)}
+.d1{top:0;left:0;transform:rotate(-8deg);border-top:0.3125rem solid #f08a1a}
+.d2{top:2.375rem;left:3.125rem;transform:rotate(5deg);border-top:0.3125rem solid #1646d6;z-index:2}
+.d3{top:5rem;left:0.375rem;transform:rotate(-3deg);border-top:0.3125rem solid #12a150;z-index:3}
+.badge{display:inline-block;background:linear-gradient(120deg,#6d28d9,#c026d3);color:#fff;font-weight:800;padding:0.625rem 1.25rem;border-radius:1rem;transform:rotate(-4deg);line-height:1.25;box-shadow:0 0.5rem 1.125rem rgba(109,40,217,.35)}
+@media(min-width:700px){.docs{display:block}.p1 ul{max-width:18.75rem;grid-template-columns:1fr}}
+@media(min-width:1000px){.p1 ul{max-width:26.25rem;grid-template-columns:1fr 1fr}}
+
+/* footer */
+.foot{background:var(--navy);color:#fff;margin-top:2.25rem}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr 1.4fr;gap:1.625rem;padding:2.125rem 0 1.625rem}
+.foot h3{margin:0 0 0.75rem;font-size:1rem}
+.foot li{margin-bottom:0.4375rem;font-size:.88rem;opacity:.92}
+.foot li a{display:inline-flex;align-items:center;gap:0.375rem}
+.foot li a:hover{text-decoration:underline;opacity:1}
+.fb{display:flex;align-items:center;gap:0.75rem}
+.fb .logo{border-color:#fff;background:var(--navy);color:#fff}
+.fb b{display:block;color:var(--gold);font-size:1.1rem;line-height:1.2}
+.fb small{opacity:.9}
+.fsoc{display:flex;gap:0.5rem;margin-top:0.75rem}
+.fsoc a{width:2.125rem;height:2.125rem;border-radius:0.5625rem;display:grid;place-items:center;font-size:1.1rem}
+.sub-f{display:flex;margin-top:0.625rem}
+.sub-f input{flex:1;min-width:0;border:0;padding:0.6875rem 0.75rem;border-radius:0.625rem 0 0 0.625rem;font:inherit;font-size:.88rem;color:var(--text)}
+.sub-f button{border:0;background:var(--blue);color:#fff;font-weight:700;padding:0 1rem;border-radius:0 0.625rem 0.625rem 0;min-height:2.75rem}
+.sub-f button:hover{background:#2b5df0}
+#fmsg{font-size:.82rem;min-height:1.3em;margin-top:0.5rem}
+.copy{border-top:1px solid rgba(255,255,255,.16);font-size:.82rem}
+.copy .wrap{display:flex;justify-content:space-between;gap:0.375rem 1rem;flex-wrap:wrap;padding-top:0.8125rem;padding-bottom:0.8125rem}
+.copy .i{color:#ff5a5a}
+.top-btn{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:2.875rem;height:2.875rem;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:1.3rem;display:none;place-items:center;box-shadow:0 0.5rem 1.25rem rgba(10,31,92,.35);z-index:40}
+.top-btn.show{display:grid}
+
+/* responsive */
+@media(max-width:1100px){.cats{grid-template-columns:repeat(4,1fr)}.tools{grid-template-columns:repeat(3,1fr)}.fg{grid-template-columns:1fr 1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+@media(max-width:940px){
+  .burger{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;align-items:stretch;gap:0.5rem;background:#fff;padding:0.875rem clamp(0.875rem,3vw,1.5rem) 1.125rem;border-top:1px solid var(--line);box-shadow:0 1.125rem 1.875rem rgba(10,31,92,.18);max-height:calc(100vh - 7.5rem);max-height:calc(100dvh - 7.5rem);overflow-y:auto;display:none}
+  .nav.open{display:flex}
+  .nav>a,.dd>button{width:100%;justify-content:space-between;border-radius:0.75rem;padding:0.8125rem 1rem;min-height:3rem}
+  .nav a.on,.nav a.cta{justify-content:center}
+  .menu{position:static;box-shadow:none;border:0;background:#f5f8ff;margin-top:0.375rem;border-radius:0.75rem}
+  .hero .wrap{grid-template-columns:1fr;text-align:left}
+  .art{min-height:14.375rem;order:2}
+  .two{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .topbar .row.sec{display:none}
+  .brand small{display:none}
+  .logo{width:2.75rem;height:2.75rem;font-size:.75rem}
+  .hdr .wrap{min-height:4rem}
+  .cats{grid-template-columns:repeat(2,1fr);gap:0.625rem}
+  .tools{grid-template-columns:repeat(2,1fr);gap:0.625rem}
+  .tool{padding:0.875rem 0.5rem 0.75rem}.tool small{font-size:.78rem}
+  .search button{padding:0 1.125rem}
+  .shead h2:before,.shead h2:after{width:1.125rem}
+  .fg{grid-template-columns:1fr 1fr;gap:1.375rem 0.875rem}
+  .fg>div:nth-child(4),.fg>div:nth-child(5){grid-column:1/-1}
+  .copy .wrap{justify-content:center;text-align:center}
+  .lhead .btn{width:100%;justify-content:center}
+}
+@media(max-width:380px){.cats,.tools{gap:0.5rem}.cat b,.tool b{font-size:.84rem}.brand b{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- Auto-scaling system: everything is in rem, so large screens scale up smoothly ---- */
+html{font-size:16px}
+@media(min-width:1280px){html{font-size:clamp(16px,.55vw + 9px,32px)}}
+.wrap{max-width:80rem;padding-left:max(clamp(.875rem,3vw,1.5rem),env(safe-area-inset-left,0px));padding-right:max(clamp(.875rem,3vw,1.5rem),env(safe-area-inset-right,0px))}
+@media(min-width:2200px){.wrap{max-width:92rem}}
+body{-webkit-tap-highlight-color:transparent}
+input,.search input,.sub-f input{font-size:max(1rem,16px)}
+@media(hover:none){.cat:hover,.tool:hover{transform:none}}
+img,svg{max-width:100%}
+.hero .wrap>*{min-width:0}
+.hero h1 em{overflow-wrap:anywhere}
+.search{max-width:100%}
+.tile{max-width:20%}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.checks{gap:.5rem 1rem}.search button{padding:0 1rem}.hero h1 em{font-size:clamp(1.9rem,9vw,2.6rem)}}
+.fg>div{min-width:0}.foot li a{overflow-wrap:anywhere}
+@media(max-width:940px){.fg{grid-template-columns:1fr 1fr}.fg>div:nth-child(4){grid-column:auto}}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.500a2.500 2.500 0 010 5z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M6.600 10.800a15.100 15.100 0 006.600 6.600l2.200-2.200a1 1 0 011-.25c1.100.37 2.300.57 3.600.57a1 1 0 011 1V20a1 1 0 01-1 1C10.600 21 3 13.400 3 4a1 1 0 011-1h3.500a1 1 0 011 1c0 1.300.2 2.500.57 3.600a1 1 0 01-.25 1l-2.200 2.200z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.200l-8 5-8-5V6l8 5 8-5v2.200z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></symbol>
+<symbol id="chev-r" viewBox="0 0 24 24"><path d="M10 6L8.600 7.400 13.200 12l-4.600 4.600L10 18l6-6z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-2.700 0-8 1.300-8 4v2h16v-2c0-2.700-5.300-4-8-4z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><path d="M15.500 14h-.8l-.3-.3A6.500 6.500 0 109.500 16a6.500 6.500 0 004.200-1.600l.3.3v.8l5 5 1.500-1.500-5-5zm-6 0a4.500 4.500 0 110-9 4.500 4.500 0 010 9z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15l-5-5 1.400-1.400L10 14.200l7.600-7.600L19 8l-9 9z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M19 6.400L17.600 5 12 10.600 6.400 5 5 6.400l5.600 5.600L5 17.600 6.400 19l5.600-5.600 5.600 5.600 1.400-1.400-5.600-5.600z"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M9 3L7.200 5H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2h-3.200L15 3H9zm3 15a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></symbol>
+<symbol id="pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 7V3.500L18.500 9H13zM7 14h2.200a1.800 1.800 0 010 3.600H8.500V19H7v-5zm1.500 1.200v1.200h.6a.6.6 0 000-1.200h-.6zM11.500 14h1.600a2 2 0 012 2v1a2 2 0 01-2 2h-1.600v-5zm1.500 1.300v2.400h.2a.7.7 0 00.7-.7v-1a.7.7 0 00-.7-.7H13zm3.300-1.300H19v1.300h-1.300v.7H19v1.200h-1.300V19h-1.400v-5z"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.500 13.500l2.500 3 3.500-4.500 4.500 6H5l3.500-4.500z"/></symbol>
+<symbol id="text" viewBox="0 0 24 24"><path d="M5 4v3h5.500v12h3V7H19V4H5z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 00-10 0v2H6a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V10a2 2 0 00-2-2zm-6 9a2 2 0 110-4 2 2 0 010 4zm3.100-9H8.900V6a3.100 3.100 0 016.200 0v2z"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zM8 18H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V8h2v2zm5 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V8h2v2zm5 8h-2v-6h2v6zm0-8h-2V8h2v2z"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4-4h2v2h-2v-2zm0 4h2v2h-2v-2zm-2 2h2v2h-2v-2z"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.500 3.800 10.700 9 12 5.200-1.300 9-6.500 9-12V5l-9-4zm-2 16l-4-4 1.400-1.400L10 14.200l6.600-6.600L18 9l-8 8z"/></symbol>
+<symbol id="crop" viewBox="0 0 24 24"><path d="M17 15h2V7a2 2 0 00-2-2H9v2h8v8zM7 17V1H5v4H1v2h4v10a2 2 0 002 2h10v4h2v-4h4v-2H7z"/></symbol>
+<symbol id="merge" viewBox="0 0 24 24"><path d="M17 20.400L18.400 19 15 15.600 13.600 17 17 20.400zM7.500 8H11v5.600L5.600 19 7 20.400l6-6V8h3.500L12 3.500 7.500 8z"/></symbol>
+<symbol id="compress" viewBox="0 0 24 24"><path d="M4 14h6v6H8v-4H4v-2zm4-4H4V8h4V4h2v6H8zm6 4h6v2h-4v4h-2v-6zm2-4V4h2v4h4v2h-6z"/></symbol>
+<symbol id="word" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm1.600 5l1.700 8h1.700l1.500-5 1.500 5h1.700l1.700-8h-1.700l-.9 5-1.400-5h-1.800l-1.400 5-.9-5H6.600z"/></symbol>
+<symbol id="case" viewBox="0 0 24 24"><path d="M3 18l5-13h2l5 13h-2.200l-1.200-3.400H6.400L5.200 18H3zm4-5.200h3.600L8.800 7.600 7 12.800zM17 18v-1.300a3 3 0 01-2 .8c-1.400 0-2.500-.9-2.500-2.300 0-1.500 1.200-2.300 3-2.300.6 0 1.100.1 1.500.2v-.4c0-.8-.5-1.200-1.500-1.200-.8 0-1.400.2-2 .5l-.5-1.300c.7-.4 1.600-.7 2.700-.7 2 0 3.200 1 3.200 2.900V18H17zm0-3.400a4 4 0 00-1.300-.2c-.9 0-1.400.4-1.400 1s.5 1 1.200 1c.8 0 1.500-.5 1.500-1.300v-.5z"/></symbol>
+<symbol id="speed" viewBox="0 0 24 24"><path d="M20.400 8.600l-1.200 1.800a8 8 0 01-.2 7.600H5.100A8 8 0 0115.600 6.900l1.800-1.200A10 10 0 003.400 19a2 2 0 001.700 1h13.800a2 2 0 001.700-1 10 10 0 00-.2-10.400zm-9.800 6.800a2 2 0 002.800 0l5.700-8.500-8.500 5.700a2 2 0 000 2.800z"/></symbol>
+<symbol id="palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 000 18 1.500 1.500 0 001.100-2.500c-.2-.3-.4-.6-.4-1 0-.8.700-1.500 1.500-1.500H16a5 5 0 005-5c0-4.400-4-8-9-8zm-5.500 9a1.500 1.500 0 110-3 1.500 1.500 0 010 3zm3-4a1.500 1.500 0 110-3 1.500 1.500 0 010 3zm5 0a1.500 1.500 0 110-3 1.500 1.500 0 010 3zm3 4a1.500 1.500 0 110-3 1.500 1.500 0 010 3z"/></symbol>
+<symbol id="bank" viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zM11.500 1L2 6v2h19V6l-9.500-5z"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5a2 2 0 00-2 2v1c0 2.600 1.900 4.600 4.400 4.900A5 5 0 0011 15.900V19H7v2h10v-2h-4v-3.100a5 5 0 003.600-3C19.100 12.600 21 10.600 21 8V7a2 2 0 00-2-2zM5 8V7h2v3.800C5.800 10.400 5 9.300 5 8zm14 0c0 1.300-.8 2.400-2 2.800V7h2v1z"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M13.500.7s.7 2.700.7 4.800c0 2.100-1.400 3.700-3.400 3.700S7.200 7.500 7.200 5.500l0-.4C5.200 7.500 4 10.600 4 14c0 4.400 3.600 8 8 8s8-3.600 8-8c0-5.400-2.600-10.200-6.500-13.300z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4l-1.400 1.400 5.600 5.600H4v2h12.200l-5.600 5.600L12 20l8-8z"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 12l1.400 1.400L11 7.800V20h2V7.800l5.600 5.600L20 12l-8-8z"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></symbol>
+<symbol id="yt" viewBox="0 0 24 24"><path d="M23 7.200a3 3 0 00-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 001 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 002.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 002.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.500a4.500 4.500 0 110 9 4.500 4.500 0 010-9zm0 2a2.500 2.500 0 100 5 2.500 2.500 0 000-5zM17.500 6a1 1 0 110 2 1 1 0 010-2z"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M14 8V6a1 1 0 011-1h2V1h-3a4 4 0 00-4 4v3H7v4h3v9h4v-9h3l1-4h-4z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21l-1.500-1.300C5.400 15.400 2 12.300 2 8.500 2 5.400 4.400 3 7.500 3c1.700 0 3.400.8 4.500 2.100C13.100 3.800 14.800 3 16.500 3 19.600 3 22 5.400 22 8.500c0 3.800-3.400 6.900-8.500 11.200L12 21z"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M14.400 6L14 4H5v17h2v-7h5.600l.4 2h7V6h-5.600z"/></symbol>
+</defs>
+</svg>
+
+<div class="topbar"><div class="wrap">
+  <div class="row">
+    <span><svg class="i"><use href="#pin"/></svg> Biyawani, Nalanda (Bihar)</span>
+    <a href="tel:+916201234567"><svg class="i"><use href="#phone"/></svg> +91 6201234567</a>
+    <a href="mailto:abhishektekofficial@gmail.com"><svg class="i"><use href="#mail"/></svg> abhishektekofficial@gmail.com</a>
+  </div>
+  <div class="row sec">
+    <span><a href="#contact">Help</a> &nbsp;|&nbsp; <a href="#contact">FAQ</a> &nbsp;|&nbsp; <a href="#contact">Sitemap</a></span>
+    <span class="soc">
+      <a class="s-yt" href="#" aria-label="YouTube"><svg class="i"><use href="#yt"/></svg></a>
+      <a class="s-ig" href="#" aria-label="Instagram"><svg class="i"><use href="#ig"/></svg></a>
+      <a class="s-fb" href="#" aria-label="Facebook"><svg class="i"><use href="#fb"/></svg></a>
+      <a class="s-tg" href="#" aria-label="Telegram"><svg class="i"><use href="#send"/></svg></a>
+    </span>
+  </div>
+</div></div>
+
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Arpana Jan Seva Kendra – Home">
+    <span class="logo">AJSK</span>
+    <span><b>Arpana <span>Jan Seva Kendra</span></b><small>Digital Seva • Online Tools • Aapke Saath Hamesha</small></span>
+  </a>
+  <button class="burger" id="burger" aria-label="Menu खोलें" aria-expanded="false" aria-controls="nav"><svg class="i"><use href="#menu"/></svg></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="on" href="index.html"><svg class="i"><use href="#home"/></svg> Home</a>
+    <div class="dd">
+      <button type="button" aria-expanded="false" aria-haspopup="true">All Tools <svg class="i"><use href="#chev"/></svg></button>
+      <div class="menu">
+        <a href="tools/photo-signature-resizer.html"><svg class="i"><use href="#crop"/></svg> Photo Resizer</a>
+        <a href="tools/pdf-merge.html"><svg class="i"><use href="#merge"/></svg> PDF Merge</a>
+        <a href="tools/image-compressor.html"><svg class="i"><use href="#compress"/></svg> Image Compressor</a>
+        <a href="tools/qr-code-generator.html"><svg class="i"><use href="#qr"/></svg> QR Code Generator</a>
+        <a href="tools/age-calculator.html"><svg class="i"><use href="#calc"/></svg> Age Calculator</a>
+        <a href="#tools"><svg class="i"><use href="#grid"/></svg> सभी टूल्स देखें</a>
+      </div>
+    </div>
+    <div class="dd">
+      <button type="button" aria-expanded="false" aria-haspopup="true">Jan Seva Services <svg class="i"><use href="#chev"/></svg></button>
+      <div class="menu">
+        <a href="#services"><svg class="i"><use href="#bank"/></svg> PAN Card Services</a>
+        <a href="#services"><svg class="i"><use href="#bank"/></svg> Aadhaar Services</a>
+        <a href="#services"><svg class="i"><use href="#bank"/></svg> Voter ID Information</a>
+        <a href="#services"><svg class="i"><use href="#bank"/></svg> Jati, Niwas, Aay</a>
+        <a href="#services"><svg class="i"><use href="#bank"/></svg> NCL, OBC, EWS</a>
+      </div>
+    </div>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+    <a class="cta" href="#services"><svg class="i"><use href="#user"/></svg> Our Services</a>
+  </nav>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Welcome to <em>Arpana Jan Seva Kendra</em></h1>
+      <h2>आपकी सभी डिजिटल जरूरतों का एक ही समाधान!</h2>
+      <p>Online Tools, Jan Seva Services और बहुत कुछ...</p>
+      <form class="search" id="sf" role="search" autocomplete="off">
+        <label for="q"><span class="sr">Search tools</span><svg class="i"><use href="#search"/></svg>
+          <input type="search" id="q" placeholder="किसी भी टूल को खोजें... जैसे - Password Generator"></label>
+        <button type="submit">Search</button>
+      </form>
+      <div class="checks">
+        <span><svg class="i"><use href="#check"/></svg>100% Free</span>
+        <span><svg class="i"><use href="#check"/></svg>Fast &amp; Secure</span>
+        <span><svg class="i"><use href="#check"/></svg>Mobile Friendly</span>
+        <span><svg class="i"><use href="#check"/></svg>Hindi + English</span>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <span class="tile t1"><svg class="i"><use href="#image"/></svg></span>
+      <span class="tile t2"><svg class="i"><use href="#pdf"/></svg></span>
+      <span class="tile t3"><svg class="i"><use href="#lock"/></svg></span>
+      <span class="tile t4"><svg class="i"><use href="#calc"/></svg></span>
+      <span class="tile t5"><svg class="i"><use href="#qr"/></svg></span>
+      <svg class="lap" viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c2a8a"/><stop offset="1" stop-color="#1b4fe0"/></linearGradient></defs>
+        <path d="M70 250h300l40 30H30z" fill="#c9d2e6"/><path d="M30 280h380v6a4 4 0 01-4 4H34a4 4 0 01-4-4z" fill="#8f9bb8"/>
+        <rect x="64" y="24" width="312" height="226" rx="12" fill="#1a2447"/>
+        <rect x="74" y="34" width="292" height="206" rx="6" fill="url(#scr)"/>
+        <text x="220" y="100" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="800" fill="#fff">Online Tools</text>
+        <text x="220" y="128" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">&amp;</text>
+        <text x="220" y="158" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="800" fill="#fff">Digital Services</text>
+        <rect x="120" y="180" width="200" height="30" rx="15" fill="#ffc21a"/>
+        <text x="220" y="200" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" fill="#241a00">One Place All Solution</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="tools">
+  <div class="shead"><h2>Our Popular Categories</h2><p>सभी टूल्स एक ही जगह पर – अपनी जरूरत के अनुसार चुनें</p></div>
+  <div class="cats">
+    <a class="cat" style="--c:#1d7fe0" href="tools/photo-signature-resizer.html"><span class="ic"><svg class="i"><use href="#camera"/></svg></span><b>Photo Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#e02424" href="tools/pdf-merge.html"><span class="ic"><svg class="i"><use href="#pdf"/></svg></span><b>PDF Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#12a150" href="tools/image-compressor.html"><span class="ic"><svg class="i"><use href="#image"/></svg></span><b>Image Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#7c3aed" href="tools/text-case-converter.html"><span class="ic"><svg class="i"><use href="#text"/></svg></span><b>Text Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#f07a10" href="tools/password-generator.html"><span class="ic"><svg class="i"><use href="#lock"/></svg></span><b>Password Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#0f9d58" href="tools/age-calculator.html"><span class="ic"><svg class="i"><use href="#calc"/></svg></span><b>Calculator</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#d81b8c" href="tools/qr-code-generator.html"><span class="ic"><svg class="i"><use href="#qr"/></svg></span><b>QR Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#14316e" href="tools/color-picker.html"><span class="ic"><svg class="i"><use href="#grid"/></svg></span><b>Other Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+  </div>
+
+  <div class="lhead">
+    <div><h2><svg class="i"><use href="#flame"/></svg> Popular Tools</h2><p>सबसे ज्यादा उपयोग किए जाने वाले टूल्स</p></div>
+    <a class="btn" href="#tools">View All Tools <svg class="i"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="tools" id="toolgrid">
+    <article class="tool" style="--c:#3a2fc9" data-k="password generator पासवर्ड"><span class="ic"><svg class="i"><use href="#shield"/></svg></span><b>Password Generator</b><small>मजबूत पासवर्ड बनाएं</small><a class="open" href="tools/password-generator.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+    <article class="tool" style="--c:#1d7fe0" data-k="photo resizer signature फोटो साइज़ आकार"><span class="ic"><svg class="i"><use href="#crop"/></svg></span><b>Photo Resizer</b><small>फोटो का आकार बदलें</small><a class="open" href="tools/photo-signature-resizer.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+    <article class="tool" style="--c:#e02424" data-k="pdf merge मर्ज"><span class="ic"><svg class="i"><use href="#merge"/></svg></span><b>PDF Merge</b><small>PDF को मर्ज करें</small><a class="open" href="tools/pdf-merge.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+    <article class="tool" style="--c:#12a150" data-k="qr code generator क्यूआर"><span class="ic"><svg class="i"><use href="#qr"/></svg></span><b>QR Code Generator</b><small>QR कोड बनाएं</small><a class="open" href="tools/qr-code-generator.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+    <article class="tool" style="--c:#1646d6" data-k="age calculator उम्र आयु"><span class="ic"><svg class="i"><use href="#calc"/></svg></span><b>Age Calculator</b><small>अपनी उम्र जानें</small><a class="open" href="tools/age-calculator.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+    <article class="tool" style="--c:#f07a10" data-k="image compressor इमेज छोटा kb"><span class="ic"><svg class="i"><use href="#compress"/></svg></span><b>Image Compressor</b><small>इमेज को छोटा करें</small><a class="open" href="tools/image-compressor.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+    <article class="tool" style="--c:#0f9d58" data-k="word counter शब्द गिनती"><span class="ic"><svg class="i"><use href="#word"/></svg></span><b>Word Counter</b><small>शब्दों की गिनती करें</small><a class="open" href="tools/word-counter.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+    <article class="tool" style="--c:#7c3aed" data-k="text case converter टेक्स्ट"><span class="ic"><svg class="i"><use href="#case"/></svg></span><b>Text Case Converter</b><small>टेक्स्ट को बदलें</small><a class="open" href="tools/text-case-converter.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+    <article class="tool" style="--c:#e8383d" data-k="internet speed test इंटरनेट स्पीड"><span class="ic"><svg class="i"><use href="#speed"/></svg></span><b>Internet Speed Test</b><small>इंटरनेट स्पीड जांचें</small><a class="open" href="tools/internet-speed-test.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+    <article class="tool" style="--c:#0aa5b8" data-k="color picker रंग कलर"><span class="ic"><svg class="i"><use href="#palette"/></svg></span><b>Color Picker</b><small>रंग का कोड निकालें</small><a class="open" href="tools/color-picker.html">Open Tool <svg class="i"><use href="#arrow"/></svg></a></article>
+  </div>
+  <div class="nores" id="nores" role="status">कोई टूल नहीं मिला। दूसरा नाम लिखकर खोजें, जैसे photo, pdf या qr।</div>
+
+  <div class="two">
+    <section class="panel p1" id="services" aria-labelledby="jt">
+      <h2 id="jt"><svg class="i"><use href="#bank"/></svg> Jan Seva Services</h2>
+      <p class="sub">सरकारी सेवाओं की आसान सुविधा</p>
+      <ul>
+        <li><svg class="i"><use href="#check"/></svg>PAN Card Services</li>
+        <li><svg class="i"><use href="#check"/></svg>Jati, Niwas, Aay</li>
+        <li><svg class="i"><use href="#check"/></svg>Aadhaar Services</li>
+        <li><svg class="i"><use href="#check"/></svg>NCL, OBC, EWS</li>
+        <li><svg class="i"><use href="#check"/></svg>Voter ID Information</li>
+        <li><svg class="i"><use href="#check"/></svg>Other Online Services</li>
+      </ul>
+      <a class="btn" href="#contact">All Services <svg class="i"><use href="#arrow"/></svg></a>
+      <div class="docs" aria-hidden="true"><span class="doc d1">AADHAAR</span><span class="doc d2">PAN CARD</span><span class="doc d3">VOTER ID</span></div>
+    </section>
+    <section class="panel p2" id="about" aria-labelledby="wt">
+      <h2 id="wt"><svg class="i"><use href="#trophy"/></svg> Why Choose Us?</h2>
+      <p class="sub">क्योंकि हम हैं आपके साथ...</p>
+      <ul>
+        <li><svg class="i"><use href="#check"/></svg>100% Free &amp; Easy to Use</li>
+        <li><svg class="i"><use href="#check"/></svg>Fast &amp; Secure</li>
+        <li><svg class="i"><use href="#check"/></svg>Regular Updates</li>
+        <li><svg class="i"><use href="#check"/></svg>Hindi + English Support</li>
+      </ul>
+      <span class="badge">Digital India<br>Digital Bharat</span>
+    </section>
+  </div>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap fg">
+    <div>
+      <div class="fb"><span class="logo">AJSK</span><span><b>Arpana Jan Seva Kendra</b><small>Digital Seva • Har Ghar Tak</small></span></div>
+    </div>
+    <div><h3>Quick Links</h3><ul>
+      <li><a href="index.html"><svg class="i"><use href="#chev-r"/></svg>Home</a></li>
+      <li><a href="#tools"><svg class="i"><use href="#chev-r"/></svg>All Tools</a></li>
+      <li><a href="#services"><svg class="i"><use href="#chev-r"/></svg>Jan Seva Services</a></li>
+      <li><a href="#about"><svg class="i"><use href="#chev-r"/></svg>About Us</a></li>
+      <li><a href="#contact"><svg class="i"><use href="#chev-r"/></svg>Contact</a></li></ul></div>
+    <div><h3>Useful Links</h3><ul>
+      <li><a href="#"><svg class="i"><use href="#chev-r"/></svg>Privacy Policy</a></li>
+      <li><a href="#"><svg class="i"><use href="#chev-r"/></svg>Terms &amp; Conditions</a></li>
+      <li><a href="#"><svg class="i"><use href="#chev-r"/></svg>Disclaimer</a></li>
+      <li><a href="#"><svg class="i"><use href="#chev-r"/></svg>Sitemap</a></li>
+      <li><a href="#"><svg class="i"><use href="#chev-r"/></svg>Help</a></li></ul></div>
+    <div><h3>Contact Us</h3><ul>
+      <li><a href="tel:+916201234567"><svg class="i"><use href="#phone"/></svg>+91 6201234567</a></li>
+      <li><a href="mailto:abhishektekofficial@gmail.com"><svg class="i"><use href="#mail"/></svg>abhishektekofficial@gmail.com</a></li>
+      <li><a href="#"><svg class="i"><use href="#pin"/></svg>Biyawani, Nalanda (Bihar)</a></li></ul>
+      <div class="fsoc soc">
+        <a class="s-yt" href="#" aria-label="YouTube"><svg class="i"><use href="#yt"/></svg></a>
+        <a class="s-ig" href="#" aria-label="Instagram"><svg class="i"><use href="#ig"/></svg></a>
+        <a class="s-fb" href="#" aria-label="Facebook"><svg class="i"><use href="#fb"/></svg></a>
+        <a class="s-tg" href="#" aria-label="Telegram"><svg class="i"><use href="#send"/></svg></a>
+      </div></div>
+    <div><h3>Stay Connected</h3><small>Get latest updates &amp; new tools</small>
+      <form class="sub-f" id="nf" novalidate><label class="sr" for="em">Email</label><input type="email" id="em" placeholder="Enter your email" autocomplete="email"><button type="submit">Subscribe</button></form>
+      <div id="fmsg" role="status" aria-live="polite"></div></div>
+  </div>
+  <div class="copy"><div class="wrap">
+    <span>© <span id="yr">2025</span> Arpana Jan Seva Kendra. All Rights Reserved. | Designed with <svg class="i"><use href="#heart"/></svg> in India</span>
+    <span>Digital India &nbsp;|&nbsp; Make in India <svg class="i"><use href="#flag"/></svg></span>
+  </div></div>
+</footer>
+
+<button class="top-btn" id="topbtn" aria-label="ऊपर जाएँ"><svg class="i"><use href="#up"/></svg></button>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var nav=$("nav"),burger=$("burger"),dds=document.querySelectorAll(".dd");
+
+function setIcon(open){burger.querySelector("use").setAttribute("href",open?"#close":"#menu");burger.setAttribute("aria-expanded",open);burger.setAttribute("aria-label",open?"Menu बंद करें":"Menu खोलें")}
+function closeDD(except){dds.forEach(function(d){if(d!==except){d.classList.remove("open");d.firstElementChild.setAttribute("aria-expanded","false")}})}
+function closeAll(){nav.classList.remove("open");setIcon(false);closeDD()}
+
+burger.addEventListener("click",function(){var o=!nav.classList.contains("open");nav.classList.toggle("open",o);setIcon(o);if(!o)closeDD()});
+dds.forEach(function(d){
+  var b=d.firstElementChild;
+  b.addEventListener("click",function(e){e.stopPropagation();var o=!d.classList.contains("open");closeDD(d);d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)});
+});
+document.addEventListener("click",function(e){if(!e.target.closest(".dd"))closeDD();if(nav.classList.contains("open")&&!e.target.closest(".nav")&&!e.target.closest("#burger"))closeAll()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeAll()}});
+nav.addEventListener("click",function(e){if(e.target.closest(".menu a")||(e.target.closest("a")&&!e.target.closest(".dd>button"))){closeAll()}});
+window.addEventListener("resize",function(){if(window.innerWidth>940)closeAll()});
+
+/* Tool search */
+var q=$("q"),cards=document.querySelectorAll("#toolgrid .tool"),nores=$("nores");
+function filter(){
+  var v=q.value.trim().toLowerCase(),n=0;
+  cards.forEach(function(c){
+    var hit=!v||(c.textContent+" "+c.getAttribute("data-k")).toLowerCase().indexOf(v)>-1;
+    c.style.display=hit?"":"none";if(hit)n++;
+  });
+  nores.style.display=n?"none":"block";
+}
+q.addEventListener("input",filter);
+$("sf").addEventListener("submit",function(e){e.preventDefault();filter();$("toolgrid").scrollIntoView({behavior:"smooth",block:"start"})});
+
+/* Subscribe (no backend: opens the visitor's mail app) */
+$("nf").addEventListener("submit",function(e){
+  e.preventDefault();
+  var em=$("em").value.trim(),m=$("fmsg");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.style.color="#ffb4ab";m.textContent="सही ईमेल लिखें, जैसे name@example.com";return}
+  m.style.color="#9be7b0";m.textContent="आपका मेल ऐप खुल रहा है, वहाँ से भेज दें।";
+  location.href="mailto:abhishektekofficial@gmail.com?subject="+encodeURIComponent("Subscribe request")+"&body="+encodeURIComponent("Please add this email for updates: "+em);
+});
+
+/* Back to top + year */
+var tb=$("topbtn");
+window.addEventListener("scroll",function(){tb.classList.toggle("show",window.scrollY>500)},{passive:true});
+tb.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+$("yr").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
