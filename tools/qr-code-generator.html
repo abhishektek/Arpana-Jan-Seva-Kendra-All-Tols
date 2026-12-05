@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f5c">
+<title>QR Code Generator – QR कोड बनाएं (Text, Link, UPI, WhatsApp) | Arpana Jan Seva Kendra</title>
+<meta name="description" content="Free QR code generator for text, website link, WhatsApp and UPI payment. Download QR as PNG. QR कोड बनाएं और डाउनलोड करें।">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="QR Code Generator – QR कोड बनाएं (Text, Link, UPI, WhatsApp) | Arpana Jan Seva Kendra">
+<meta property="og:description" content="Free QR code generator for text, website link, WhatsApp and UPI payment. Download QR as PNG. QR कोड बनाएं और डाउनलोड करें।">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<div class="tbar"><div class="wrap">
+  <a class="home" href="../index.html" data-i18n="home">← होम पर वापस जाएँ</a>
+  <span class="bn">Arpana <b>Jan Seva Kendra</b></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lhi" aria-pressed="true">हिंदी</button><button type="button" id="len" aria-pressed="false">English</button></div>
+</div></div>
+<header class="hero"><div class="wrap"><h1 data-i18n="h1">QR कोड जनरेटर</h1><p data-i18n="intro">टेक्स्ट, वेबसाइट लिंक, WhatsApp नंबर या UPI पेमेंट का QR कोड बनाएँ और PNG में डाउनलोड करें।</p></div></header>
+<main class="wrap">
+<div class="two">
+<section class="card"><h2 data-i18n="h_in">QR की जानकारी भरें</h2>
+<label for="ty" data-i18n="l_ty">QR का प्रकार</label>
+<select id="ty"><option value="tx" data-i18n="o_tx">टेक्स्ट या वेबसाइट लिंक</option><option value="wa" data-i18n="o_wa">WhatsApp नंबर</option><option value="up" data-i18n="o_up">UPI पेमेंट</option></select>
+<div id="f_tx"><label for="tx" data-i18n="l_tx">टेक्स्ट या लिंक</label><textarea id="tx" style="min-height:6rem" maxlength="1000" data-i18n-ph="ph_tx" placeholder="https://example.com"></textarea></div>
+<div id="f_wa" hidden><label for="wn" data-i18n="l_wn">WhatsApp नंबर</label><input type="text" id="wn" inputmode="numeric" maxlength="15" placeholder="9876543210">
+<label for="wm" data-i18n="l_wm">पहले से लिखा संदेश (वैकल्पिक)</label><input type="text" id="wm" maxlength="200"></div>
+<div id="f_up" hidden><label for="ui" data-i18n="l_ui">UPI ID</label><input type="text" id="ui" placeholder="name@bank" autocomplete="off" spellcheck="false">
+<label for="un" data-i18n="l_un">नाम</label><input type="text" id="un" maxlength="60">
+<label for="ua" data-i18n="l_ua">रकम ₹ (वैकल्पिक)</label><input type="number" id="ua" min="1" max="100000" step="0.01" inputmode="decimal"></div>
+<div class="row"><div><label for="sz" data-i18n="l_sz">साइज़</label><select id="sz"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select></div>
+<div><label for="ec" data-i18n="l_ec">सुधार स्तर</label><select id="ec"><option>L</option><option selected>M</option><option>Q</option><option>H</option></select></div></div>
+<div class="row"><div><label for="fg" data-i18n="l_fg">QR का रंग</label><input type="color" id="fg" value="#000000"></div><div><label for="bg" data-i18n="l_bg">पीछे का रंग</label><input type="color" id="bg" value="#ffffff"></div></div>
+<div class="btns"><button type="button" class="b p" id="go" data-i18n="b_go">QR बनाएँ</button><button type="button" class="b" id="rs" data-i18n="reset">रीसेट</button></div>
+<div id="msg" class="msg" role="alert"></div></section>
+<section class="card"><h2 data-i18n="h_res">आपका QR कोड</h2>
+<div class="prev" id="pv"><span class="empty" data-i18n="empty" style="background:var(--card);border-radius:.5rem">QR यहाँ दिखेगा</span></div>
+<div class="btns"><button type="button" class="b p" id="dl" disabled data-i18n="dl_png">PNG डाउनलोड करें</button><button type="button" class="b" id="cc" disabled data-i18n="b_cc">इमेज कॉपी करें</button></div>
+<p class="note" data-i18n="note_lib">यह टूल QR बनाने के लिए एक छोटी open-source लाइब्रेरी (cdnjs से) लोड करता है, इसलिए पहली बार इंटरनेट चाहिए। आपका डेटा कहीं नहीं भेजा जाता।</p></section></div>
+</main>
+<footer data-i18n="foot">© Arpana Jan Seva Kendra</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="assets/tools.js"></script>
+<script>
+Tool.init({
+hi:{e_lib:"QR लाइब्रेरी लोड नहीं हुई। इंटरनेट जाँचकर पेज फिर खोलें।",e_tx:"QR के लिए टेक्स्ट या लिंक लिखें।",e_wn:"सही WhatsApp नंबर लिखें (10 अंक, या देश कोड के साथ)।",e_ui:"सही UPI ID लिखें, जैसे name@bank",e_ua:"रकम 1 से 100000 के बीच होनी चाहिए।",e_big:"जानकारी QR में समाने के लिए बहुत लंबी है। छोटी करें।",ok:"QR तैयार है।",copied:"QR इमेज कॉपी हो गई।",e_cc:"इस ब्राउज़र में इमेज कॉपी नहीं हो सकी। डाउनलोड बटन इस्तेमाल करें।"},
+en:{title:"QR Code Generator – Text, Link, UPI and WhatsApp QR | Arpana Jan Seva Kendra",h1:"QR Code Generator",intro:"Create a QR code for text, a website link, a WhatsApp number or a UPI payment and download it as PNG.",h_in:"Enter QR details",l_ty:"QR type",o_tx:"Text or website link",o_wa:"WhatsApp number",o_up:"UPI payment",l_tx:"Text or link",ph_tx:"https://example.com",l_wn:"WhatsApp number",l_wm:"Pre-filled message (optional)",l_ui:"UPI ID",l_un:"Name",l_ua:"Amount in ₹ (optional)",l_sz:"Size",l_ec:"Error correction",l_fg:"QR colour",l_bg:"Background colour",b_go:"Create QR",h_res:"Your QR code",empty:"Your QR will appear here",dl_png:"Download PNG",b_cc:"Copy image",note_lib:"This tool loads a small open-source library (from cdnjs) to draw the QR, so it needs internet the first time. Your data is not sent anywhere.",e_lib:"The QR library did not load. Check your internet and reopen the page.",e_tx:"Enter the text or link for the QR.",e_wn:"Enter a valid WhatsApp number (10 digits, or with country code).",e_ui:"Enter a valid UPI ID, like name@bank",e_ua:"Amount must be between 1 and 100000.",e_big:"The information is too long to fit in a QR. Shorten it.",ok:"Your QR is ready.",copied:"QR image copied.",e_cc:"Image copy is not supported in this browser. Use the download button."}
+},function(){
+var $=Tool.$,blob=null;
+function types(){["tx","wa","up"].forEach(function(k){$("f_"+k).hidden=($("ty").value!==k)})}
+$("ty").addEventListener("change",types);
+function content(){
+  var t=$("ty").value;
+  if(t==="tx"){var v=$("tx").value.trim();if(!v){Tool.msg("err",Tool.t("e_tx"));return null}return v}
+  if(t==="wa"){var n=$("wn").value.replace(/[\s+\-]/g,"");if(!/^\d{10,15}$/.test(n)){Tool.msg("err",Tool.t("e_wn"));return null}if(n.length===10)n="91"+n;var m=$("wm").value.trim();return "https://wa.me/"+n+(m?"?text="+encodeURIComponent(m):"")}
+  var id=$("ui").value.trim();if(!/^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(id)){Tool.msg("err",Tool.t("e_ui"));return null}
+  var a=$("ua").value.trim(),s="upi://pay?pa="+encodeURIComponent(id);
+  if($("un").value.trim())s+="&pn="+encodeURIComponent($("un").value.trim());
+  if(a){var x=parseFloat(a);if(!(x>=1&&x<=100000)){Tool.msg("err",Tool.t("e_ua"));return null}s+="&am="+x.toFixed(2)}
+  return s+"&cu=INR";
+}
+function make(){
+  Tool.msg("","");
+  if(typeof qrcode==="undefined"){Tool.msg("err",Tool.t("e_lib"));return}
+  var c=content();if(c===null)return;
+  if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs["UTF-8"])qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];
+  var q;try{q=qrcode(0,$("ec").value);q.addData(c,"Byte");q.make()}catch(e){Tool.msg("err",Tool.t("e_big"));return}
+  var n=q.getModuleCount(),size=parseInt($("sz").value,10),sc=Math.max(1,Math.floor(size/(n+8))),px=sc*(n+8);
+  var cv=document.createElement("canvas");cv.width=px;cv.height=px;var x=cv.getContext("2d");
+  x.fillStyle=$("bg").value;x.fillRect(0,0,px,px);x.fillStyle=$("fg").value;
+  for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*sc,(r+4)*sc,sc,sc);
+  $("pv").innerHTML="";cv.style.maxWidth="100%";cv.style.height="auto";$("pv").appendChild(cv);
+  cv.toBlob(function(b){blob=b;$("dl").disabled=false;$("cc").disabled=!(navigator.clipboard&&window.ClipboardItem)});
+  Tool.msg("ok",Tool.t("ok"));
+}
+$("go").addEventListener("click",make);
+$("dl").addEventListener("click",function(){if(blob)Tool.download(blob,"qr-code.png")});
+$("cc").addEventListener("click",function(){if(!blob)return;navigator.clipboard.write([new ClipboardItem({"image/png":blob})]).then(function(){Tool.msg("ok",Tool.t("copied"))},function(){Tool.msg("err",Tool.t("e_cc"))})});
+$("rs").addEventListener("click",function(){["tx","wn","wm","ui","un","ua"].forEach(function(i){$(i).value=""});$("ty").value="tx";$("sz").value="512";$("ec").value="M";$("fg").value="#000000";$("bg").value="#ffffff";types();blob=null;$("dl").disabled=true;$("cc").disabled=true;$("pv").innerHTML='<span class="empty" style="background:var(--card);border-radius:.5rem">'+(Tool.lang()==="hi"?"QR यहाँ दिखेगा":"Your QR will appear here")+'</span>';Tool.msg("","")});
+types();
+});
+</script>
+</body>
+</html>

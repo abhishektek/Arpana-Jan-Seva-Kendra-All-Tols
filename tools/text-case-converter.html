@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f5c">
+<title>Text Case Converter – UPPERCASE, lowercase, Title Case | Arpana Jan Seva Kendra</title>
+<meta name="description" content="Free text case converter. Change text to UPPERCASE, lowercase, Title Case, Sentence case, remove extra spaces and line breaks. टेक्स्ट को बदलें।">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Text Case Converter – UPPERCASE, lowercase, Title Case | Arpana Jan Seva Kendra">
+<meta property="og:description" content="Free text case converter. Change text to UPPERCASE, lowercase, Title Case, Sentence case, remove extra spaces and line breaks. टेक्स्ट को बदलें।">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<div class="tbar"><div class="wrap">
+  <a class="home" href="../index.html" data-i18n="home">← होम पर वापस जाएँ</a>
+  <span class="bn">Arpana <b>Jan Seva Kendra</b></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lhi" aria-pressed="true">हिंदी</button><button type="button" id="len" aria-pressed="false">English</button></div>
+</div></div>
+<header class="hero"><div class="wrap"><h1 data-i18n="h1">टेक्स्ट केस कन्वर्टर</h1><p data-i18n="intro">अपना टेक्स्ट पेस्ट करें और एक क्लिक में UPPERCASE, lowercase, Title Case जैसे रूप में बदलें। फालतू स्पेस और लाइन भी हटा सकते हैं।</p></div></header>
+<main class="wrap">
+<div class="two">
+<section class="card"><h2 data-i18n="h_in">आपका टेक्स्ट</h2>
+<label class="lb" for="tx" style="margin-top:0"><span class="sr" data-i18n="h_in">आपका टेक्स्ट</span></label>
+<textarea id="tx" data-i18n-ph="ph" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें..."></textarea>
+<div class="btns" id="ops">
+<button type="button" class="b" data-m="up">UPPERCASE</button><button type="button" class="b" data-m="lo">lowercase</button><button type="button" class="b" data-m="ti">Title Case</button><button type="button" class="b" data-m="se">Sentence case</button><button type="button" class="b" data-m="to">tOGGLE cASE</button>
+<button type="button" class="b" data-m="sp" data-i18n="o_sp">फालतू स्पेस हटाएँ</button><button type="button" class="b" data-m="ln" data-i18n="o_ln">लाइन ब्रेक हटाएँ</button></div>
+<p class="hint" data-i18n="h_hi">ध्यान दें: हिंदी अक्षरों में बड़े-छोटे का फर्क नहीं होता, इसलिए केस सिर्फ English अक्षरों पर असर करता है।</p>
+<div id="msg" class="msg" role="alert"></div></section>
+<section class="card"><h2 data-i18n="h_out">रिज़ल्ट</h2>
+<label class="lb" for="ot" style="margin-top:0"><span class="sr" data-i18n="h_out">रिज़ल्ट</span></label>
+<textarea id="ot" readonly></textarea>
+<div class="btns"><button type="button" class="b p" id="cp" data-i18n="copy">कॉपी करें</button><button type="button" class="b" id="dl" data-i18n="dl">डाउनलोड करें</button><button type="button" class="b" id="rs" data-i18n="reset">रीसेट</button></div></section></div>
+</main>
+<footer data-i18n="foot">© Arpana Jan Seva Kendra</footer>
+<script src="assets/tools.js"></script>
+<script>
+Tool.init({
+hi:{e_empty:"पहले कुछ टेक्स्ट लिखें।",e_none:"पहले कोई विकल्प दबाएँ।"},
+en:{title:"Text Case Converter – UPPERCASE, lowercase, Title Case | Arpana Jan Seva Kendra",h1:"Text Case Converter",intro:"Paste your text and change it to UPPERCASE, lowercase or Title Case in one click. You can also remove extra spaces and line breaks.",h_in:"Your text",ph:"Type or paste your text here...",o_sp:"Remove extra spaces",o_ln:"Remove line breaks",h_hi:"Note: Hindi letters have no upper or lower case, so case changes only affect English letters.",h_out:"Result",e_empty:"Write some text first.",e_none:"Press one of the options first."}
+},function(){
+var $=Tool.$;
+var F={
+ up:function(t){return t.toUpperCase()},
+ lo:function(t){return t.toLowerCase()},
+ ti:function(t){return t.toLowerCase().replace(/(^|[\s(\-"'])(\p{Ll})/gu,function(m,a,b){return a+b.toUpperCase()})},
+ se:function(t){return t.toLowerCase().replace(/(^\s*|[.!?।]\s+)(\p{Ll})/gu,function(m,a,b){return a+b.toUpperCase()})},
+ to:function(t){return t.replace(/\p{L}/gu,function(c){return c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()})},
+ sp:function(t){return t.replace(/[ \t]+/g," ").replace(/^ +| +$/gm,"").replace(/\n{3,}/g,"\n\n").trim()},
+ ln:function(t){return t.replace(/\s*\n+\s*/g," ").replace(/ {2,}/g," ").trim()}
+};
+$("ops").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-m]");if(!b)return;
+  var t=$("tx").value;
+  if(!t.trim()){Tool.msg("err",Tool.t("e_empty"));return}
+  $("ot").value=F[b.getAttribute("data-m")](t);Tool.msg("","");
+});
+function need(){if(!$("ot").value){Tool.msg("err",Tool.t($("tx").value.trim()?"e_none":"e_empty"));return false}return true}
+$("cp").addEventListener("click",function(){if(need())Tool.copy($("ot").value)});
+$("dl").addEventListener("click",function(){if(need())Tool.download(new Blob([$("ot").value],{type:"text/plain;charset=utf-8"}),"converted-text.txt")});
+$("rs").addEventListener("click",function(){$("tx").value="";$("ot").value="";Tool.msg("","");$("tx").focus()});
+});
+</script>
+</body>
+</html>

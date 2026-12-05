@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f5c">
+<title>Age Calculator – उम्र कैलकुलेटर (जन्मतिथि से सही उम्र) | Arpana Jan Seva Kendra</title>
+<meta name="description" content="Free age calculator. Find exact age in years, months and days from date of birth, and age on any date for form eligibility. जन्मतिथि से उम्र जानें।">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Age Calculator – उम्र कैलकुलेटर (जन्मतिथि से सही उम्र) | Arpana Jan Seva Kendra">
+<meta property="og:description" content="Free age calculator. Find exact age in years, months and days from date of birth, and age on any date for form eligibility. जन्मतिथि से उम्र जानें।">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<div class="tbar"><div class="wrap">
+  <a class="home" href="../index.html" data-i18n="home">← होम पर वापस जाएँ</a>
+  <span class="bn">Arpana <b>Jan Seva Kendra</b></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lhi" aria-pressed="true">हिंदी</button><button type="button" id="len" aria-pressed="false">English</button></div>
+</div></div>
+<header class="hero"><div class="wrap"><h1 data-i18n="h1">उम्र कैलकुलेटर</h1><p data-i18n="intro">जन्मतिथि डालकर सही उम्र (वर्ष, महीने, दिन) जानें। फॉर्म की पात्रता के लिए किसी भी तारीख पर उम्र भी निकाल सकते हैं।</p></div></header>
+<main class="wrap">
+<div class="two">
+<section class="card"><h2 data-i18n="h_in">जन्मतिथि भरें</h2>
+<label for="dob" data-i18n="l_dob">जन्मतिथि</label><input type="date" id="dob">
+<label for="on" data-i18n="l_on">इस तारीख पर उम्र निकालें</label><input type="date" id="on">
+<p class="hint" data-i18n="h_on">खाली छोड़ेंगे तो आज की तारीख ली जाएगी। फॉर्म की कट-ऑफ तारीख डालकर पात्रता जाँच सकते हैं।</p>
+<div class="btns"><button type="button" class="b p" id="go" data-i18n="b_go">उम्र निकालें</button><button type="button" class="b" id="rs" data-i18n="reset">रीसेट</button></div>
+<div id="msg" class="msg" role="alert"></div></section>
+<section class="card"><h2 data-i18n="h_res">रिज़ल्ट</h2>
+<div id="empty" class="empty" data-i18n="empty">रिज़ल्ट यहाँ दिखेगा</div>
+<div id="res" hidden><div class="out" id="age" style="font-family:inherit;font-size:1.25rem;font-weight:700;color:var(--navy)"></div>
+<div class="stats" style="margin-top:.8rem">
+<div class="st"><small data-i18n="s_m">कुल महीने</small><b id="tm"></b></div>
+<div class="st"><small data-i18n="s_w">कुल हफ्ते</small><b id="tw"></b></div>
+<div class="st"><small data-i18n="s_d">कुल दिन</small><b id="td"></b></div>
+<div class="st"><small data-i18n="s_nb">अगला जन्मदिन</small><b id="nb"></b></div>
+<div class="st"><small data-i18n="s_dow">जन्म का दिन</small><b id="dw"></b></div></div>
+<div class="btns"><button type="button" class="b" id="cp" data-i18n="copy">कॉपी करें</button></div></div></section></div>
+</main>
+<footer data-i18n="foot">© Arpana Jan Seva Kendra</footer>
+<script src="assets/tools.js"></script>
+<script>
+Tool.init({
+hi:{age:"{y} वर्ष, {m} महीने, {d} दिन",nb0:"आज है",nbd:"{n} दिन बाद",e_dob:"जन्मतिथि चुनें।",e_bad:"तारीख सही नहीं है। दोबारा चुनें।",e_old:"जन्मतिथि 1900 के बाद की होनी चाहिए।",e_fut:"जन्मतिथि उस तारीख से पहले की होनी चाहिए जिस पर उम्र निकालनी है।",c:"उम्र: {a}\nकुल दिन: {d}\nअगला जन्मदिन: {n}"},
+en:{title:"Age Calculator – Exact Age from Date of Birth | Arpana Jan Seva Kendra",h1:"Age Calculator",intro:"Enter a date of birth to get the exact age in years, months and days. You can also find the age on any date to check form eligibility.",h_in:"Enter date of birth",l_dob:"Date of birth",l_on:"Calculate age on this date",h_on:"Leave empty to use today. Add a form cut-off date to check eligibility.",b_go:"Calculate age",h_res:"Result",empty:"Your result will appear here",s_m:"Total months",s_w:"Total weeks",s_d:"Total days",s_nb:"Next birthday",s_dow:"Born on",age:"{y} years, {m} months, {d} days",nb0:"Today",nbd:"in {n} days",e_dob:"Select the date of birth.",e_bad:"The date is not valid. Select it again.",e_old:"Date of birth must be after 1900.",e_fut:"Date of birth must be before the date on which age is calculated.",c:"Age: {a}\nTotal days: {d}\nNext birthday: {n}"}
+},function(){
+var $=Tool.$,last=null;
+function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+function parse(v){var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function calc(){
+  var v=$("dob").value,o=$("on").value||iso(new Date());
+  if(!v){Tool.msg("err",Tool.t("e_dob"));return}
+  var db=parse(v),on=parse(o);
+  if(isNaN(db)||isNaN(on)){Tool.msg("err",Tool.t("e_bad"));return}
+  if(db.getFullYear()<1900){Tool.msg("err",Tool.t("e_old"));return}
+  if(db>on){Tool.msg("err",Tool.t("e_fut"));return}
+  var y=on.getFullYear()-db.getFullYear(),m=on.getMonth()-db.getMonth(),d=on.getDate()-db.getDate();
+  if(d<0){m--;d+=new Date(on.getFullYear(),on.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  var days=Math.round((on-db)/864e5),nb=new Date(on.getFullYear(),db.getMonth(),db.getDate());
+  if(nb<on)nb.setFullYear(nb.getFullYear()+1);
+  last={y:y,m:m,d:d,days:days,months:y*12+m,weeks:Math.floor(days/7),left:Math.round((nb-on)/864e5),dow:db};
+  Tool.msg("","");show();
+}
+function show(){
+  if(!last)return;
+  var L=Tool.lang()==="hi"?"hi-IN":"en-IN",n=last.left===0?Tool.t("nb0"):Tool.t("nbd",{n:last.left});
+  $("age").textContent=Tool.t("age",{y:last.y,m:last.m,d:last.d});
+  $("tm").textContent=last.months.toLocaleString(L);$("tw").textContent=last.weeks.toLocaleString(L);$("td").textContent=last.days.toLocaleString(L);
+  $("nb").textContent=n;$("dw").textContent=last.dow.toLocaleDateString(L,{weekday:"long"});
+  $("res").hidden=false;$("empty").hidden=true;
+}
+$("go").addEventListener("click",calc);
+$("cp").addEventListener("click",function(){if(!last)return;Tool.copy(Tool.t("c",{a:$("age").textContent,d:last.days,n:$("nb").textContent}))});
+$("rs").addEventListener("click",function(){$("dob").value="";$("on").value="";last=null;$("res").hidden=true;$("empty").hidden=false;Tool.msg("","")});
+Tool.onLang=show;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f5c">
+<title>PDF Merge – कई PDF को एक PDF में जोड़ें | Arpana Jan Seva Kendra</title>
+<meta name="description" content="Free PDF merge tool. Combine multiple PDF files into one, reorder them and download. Works in your browser, files are not uploaded. PDF को मर्ज करें।">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="PDF Merge – कई PDF को एक PDF में जोड़ें | Arpana Jan Seva Kendra">
+<meta property="og:description" content="Free PDF merge tool. Combine multiple PDF files into one, reorder them and download. Works in your browser, files are not uploaded. PDF को मर्ज करें।">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<div class="tbar"><div class="wrap">
+  <a class="home" href="../index.html" data-i18n="home">← होम पर वापस जाएँ</a>
+  <span class="bn">Arpana <b>Jan Seva Kendra</b></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lhi" aria-pressed="true">हिंदी</button><button type="button" id="len" aria-pressed="false">English</button></div>
+</div></div>
+<header class="hero"><div class="wrap"><h1 data-i18n="h1">PDF मर्ज</h1><p data-i18n="intro">कई PDF फाइलें चुनें, क्रम तय करें और एक ही PDF में जोड़कर डाउनलोड करें। फाइलें आपके ब्राउज़र में ही रहती हैं।</p></div></header>
+<main class="wrap">
+<section class="card"><h2 data-i18n="h_in">PDF फाइलें चुनें</h2>
+<label for="file" data-i18n="l_file">PDF फाइलें (एक से ज़्यादा चुन सकते हैं)</label><input type="file" id="file" accept="application/pdf,.pdf" multiple>
+<div id="list" class="list" aria-live="polite"></div>
+<p class="hint" data-i18n="h_ord">ऊपर-नीचे बटन से क्रम बदलें। फाइल जिस क्रम में दिखेगी, PDF उसी क्रम में जुड़ेगी।</p>
+<div class="btns"><button type="button" class="b p" id="go" data-i18n="b_go">PDF मर्ज करें</button><button type="button" class="b" id="rs" data-i18n="reset">रीसेट</button></div>
+<div id="msg" class="msg" role="alert"></div>
+<p class="note" data-i18n="note_lib">यह टूल PDF जोड़ने के लिए एक छोटी open-source लाइब्रेरी (cdnjs से) लोड करता है, इसलिए पहली बार इंटरनेट चाहिए। आपकी फाइलें कहीं अपलोड नहीं होतीं। पासवर्ड वाली PDF मर्ज नहीं हो सकती।</p></section>
+</main>
+<footer data-i18n="foot">© Arpana Jan Seva Kendra</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="assets/tools.js"></script>
+<script>
+Tool.init({
+hi:{n:"{n} फाइलें चुनी गईं",e_two:"मर्ज करने के लिए कम से कम 2 PDF चुनें।",e_type:"{f} PDF फाइल नहीं है। सिर्फ PDF चुनें।",e_size:"{f} 50 MB से बड़ी है।",e_lib:"PDF लाइब्रेरी लोड नहीं हुई। इंटरनेट जाँचकर पेज फिर खोलें।",e_pw:"{f} नहीं खुल पाई। हो सकता है उस पर पासवर्ड हो या वह खराब हो।",ok:"तैयार! {n} फाइलें जुड़ गईं, कुल {p} पेज।",busy:"मर्ज हो रहा है...",e_work:"मर्ज करते समय गड़बड़ हुई। दोबारा कोशिश करें।",rm:"हटाएँ",up:"ऊपर",dn:"नीचे"},
+en:{title:"PDF Merge – Combine PDF Files into One | Arpana Jan Seva Kendra",h1:"PDF Merge",intro:"Choose several PDF files, set their order and join them into one PDF to download. Files stay inside your browser.",h_in:"Choose PDF files",l_file:"PDF files (you can select more than one)",h_ord:"Use the up and down buttons to change the order. The PDF is joined in the order shown.",b_go:"Merge PDFs",note_lib:"This tool loads a small open-source library (from cdnjs) to join the PDFs, so it needs internet the first time. Your files are not uploaded. Password-protected PDFs cannot be merged.",n:"{n} files selected",e_two:"Select at least 2 PDF files to merge.",e_type:"{f} is not a PDF file. Select PDF files only.",e_size:"{f} is larger than 50 MB.",e_lib:"The PDF library did not load. Check your internet and reopen the page.",e_pw:"{f} could not be opened. It may be password protected or damaged.",ok:"Done! {n} files joined, {p} pages in total.",busy:"Merging...",e_work:"Something went wrong while merging. Please try again.",rm:"Remove",up:"Up",dn:"Down"}
+},function(){
+var $=Tool.$,files=[];
+function render(){
+  var l=$("list");l.innerHTML="";
+  files.forEach(function(f,i){
+    var d=document.createElement("div");d.className="li";
+    var s=document.createElement("span");s.textContent=(i+1)+". "+f.name+" ("+Tool.kb(f.size)+" KB)";d.appendChild(s);
+    [["↑",-1,"up"],["↓",1,"dn"]].forEach(function(a){var b=document.createElement("button");b.type="button";b.textContent=a[0];b.setAttribute("aria-label",Tool.t(a[2]));b.disabled=(i+a[1]<0||i+a[1]>=files.length);b.addEventListener("click",function(){var t=files[i];files[i]=files[i+a[1]];files[i+a[1]]=t;render()});d.appendChild(b)});
+    var x=document.createElement("button");x.type="button";x.textContent="✕";x.setAttribute("aria-label",Tool.t("rm"));x.addEventListener("click",function(){files.splice(i,1);render()});d.appendChild(x);
+    l.appendChild(d)});
+}
+$("file").addEventListener("change",function(){
+  Tool.msg("","");
+  Array.prototype.forEach.call($("file").files,function(f){
+    if(!(f.type==="application/pdf"||/\.pdf$/i.test(f.name))){Tool.msg("err",Tool.t("e_type",{f:f.name}));return}
+    if(f.size>50*1048576){Tool.msg("err",Tool.t("e_size",{f:f.name}));return}
+    files.push(f)});
+  $("file").value="";render();
+});
+$("go").addEventListener("click",async function(){
+  Tool.msg("","");
+  if(files.length<2){Tool.msg("err",Tool.t("e_two"));return}
+  if(!window.PDFLib){Tool.msg("err",Tool.t("e_lib"));return}
+  $("go").disabled=true;Tool.msg("warn",Tool.t("busy"));
+  var cur="";
+  try{
+    var out=await PDFLib.PDFDocument.create(),pages=0;
+    for(var i=0;i<files.length;i++){
+      cur=files[i].name;var src;
+      try{src=await PDFLib.PDFDocument.load(await files[i].arrayBuffer())}catch(e){Tool.msg("err",Tool.t("e_pw",{f:cur}));return}
+      var cp=await out.copyPages(src,src.getPageIndices());cp.forEach(function(p){out.addPage(p)});pages+=cp.length;
+    }
+    var bytes=await out.save();
+    Tool.download(new Blob([bytes],{type:"application/pdf"}),"merged.pdf");
+    Tool.msg("ok",Tool.t("ok",{n:files.length,p:pages}));
+  }catch(e){Tool.msg("err",Tool.t("e_work"))}finally{$("go").disabled=false}
+});
+$("rs").addEventListener("click",function(){files=[];$("file").value="";render();Tool.msg("","")});
+Tool.onLang=render;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f5c">
+<title>Image Compressor – फोटो का साइज़ KB में घटाएं | Arpana Jan Seva Kendra</title>
+<meta name="description" content="Free image compressor. Reduce photo size to your target KB for online forms and uploads. Works in your browser, nothing is uploaded. इमेज को छोटा करें।">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Image Compressor – फोटो का साइज़ KB में घटाएं | Arpana Jan Seva Kendra">
+<meta property="og:description" content="Free image compressor. Reduce photo size to your target KB for online forms and uploads. Works in your browser, nothing is uploaded. इमेज को छोटा करें।">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<div class="tbar"><div class="wrap">
+  <a class="home" href="../index.html" data-i18n="home">← होम पर वापस जाएँ</a>
+  <span class="bn">Arpana <b>Jan Seva Kendra</b></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lhi" aria-pressed="true">हिंदी</button><button type="button" id="len" aria-pressed="false">English</button></div>
+</div></div>
+<header class="hero"><div class="wrap"><h1 data-i18n="h1">इमेज कंप्रेसर</h1><p data-i18n="intro">फोटो का साइज़ अपनी KB सीमा तक घटाएँ, ताकि फॉर्म या वेबसाइट पर आसानी से अपलोड हो। फोटो आपके ब्राउज़र में ही प्रोसेस होती है।</p></div></header>
+<main class="wrap">
+<div class="two">
+<section class="card"><h2 data-i18n="h_in">फोटो चुनें</h2>
+<label for="file" data-i18n="l_file">इमेज फाइल (JPG, PNG, WEBP)</label><input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+<div class="row"><div><label for="kb" data-i18n="l_kb">ज़्यादा से ज़्यादा साइज़ (KB)</label><input type="number" id="kb" value="100" min="5" max="5000" inputmode="numeric"></div>
+<div><label for="mw" data-i18n="l_mw">अधिकतम चौड़ाई px (वैकल्पिक)</label><input type="number" id="mw" min="50" max="8000" inputmode="numeric" placeholder="1200"></div></div>
+<p class="hint" data-i18n="h_kb">पहले क्वालिटी घटाई जाती है। फिर भी साइज़ ज़्यादा रहे तो फोटो थोड़ी छोटी की जाती है।</p>
+<div class="btns"><button type="button" class="b p" id="go" data-i18n="b_go">इमेज छोटी करें</button><button type="button" class="b" id="rs" data-i18n="reset">रीसेट</button></div>
+<div id="msg" class="msg" role="alert"></div><p class="note" data-i18n="priv">गोपनीयता</p></section>
+<section class="card"><h2 data-i18n="h_res">रिज़ल्ट</h2>
+<div class="prev" id="pv"><span class="empty" data-i18n="empty" style="background:var(--card);border-radius:.5rem">रिज़ल्ट यहाँ दिखेगा</span></div>
+<div class="stats" id="st" hidden style="margin-top:.8rem"><div class="st"><small data-i18n="s_o">पहले</small><b id="so"></b></div><div class="st"><small data-i18n="s_n">अब</small><b id="sn"></b></div><div class="st"><small data-i18n="s_d">साइज़</small><b id="sd"></b></div></div>
+<div class="btns"><button type="button" class="b p" id="dl" disabled data-i18n="dl">डाउनलोड करें</button></div></section></div>
+</main>
+<footer data-i18n="foot">© Arpana Jan Seva Kendra</footer>
+<script src="assets/tools.js"></script>
+<script>
+Tool.init({
+hi:{e_file:"पहले फोटो चुनें।",e_type:"सिर्फ JPG, PNG या WEBP फाइल चुनें।",e_big:"फाइल 30 MB से बड़ी है। छोटी फाइल चुनें।",e_kb:"KB सीमा 5 से 5000 के बीच रखें।",e_mw:"चौड़ाई 50 से 8000 px के बीच रखें।",e_load:"यह फाइल खुल नहीं पाई। दूसरी फोटो चुनें।",e_hard:"इस सीमा तक साइज़ घटाना संभव नहीं हुआ। KB सीमा बढ़ाकर देखें।",ok:"तैयार! फाइल {n} KB की है।",same:"फाइल पहले से सीमा के अंदर थी, फिर भी नई कॉपी बना दी गई है।",e_work:"प्रोसेस करते समय गड़बड़ हुई। दोबारा कोशिश करें।"},
+en:{title:"Image Compressor – Reduce Photo Size in KB | Arpana Jan Seva Kendra",h1:"Image Compressor",intro:"Reduce a photo to your KB limit so it uploads easily to forms and websites. The photo is processed inside your browser.",h_in:"Choose a photo",l_file:"Image file (JPG, PNG, WEBP)",l_kb:"Maximum size (KB)",l_mw:"Maximum width px (optional)",h_kb:"Quality is lowered first. If the file is still too big, the photo is made slightly smaller.",b_go:"Compress image",h_res:"Result",empty:"Your result will appear here",s_o:"Before",s_n:"After",s_d:"Dimensions",priv:"Privacy: the photo is processed inside your browser and is not uploaded.",e_file:"Choose a photo first.",e_type:"Choose a JPG, PNG or WEBP file only.",e_big:"The file is larger than 30 MB. Choose a smaller file.",e_kb:"Keep the KB limit between 5 and 5000.",e_mw:"Keep the width between 50 and 8000 px.",e_load:"This file could not be opened. Choose another photo.",e_hard:"Could not reduce the size to this limit. Try a higher KB limit.",ok:"Done! The file is {n} KB.",same:"The file was already within the limit, but a fresh copy was made.",e_work:"Something went wrong while processing. Please try again."}
+},function(){
+var $=Tool.$,res=null,url=null;
+function load(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){URL.revokeObjectURL(u);ok(i)};i.onerror=function(){URL.revokeObjectURL(u);no()};i.src=u})}
+function blobOf(c,q){return new Promise(function(r){c.toBlob(r,"image/jpeg",q)})}
+function draw(img,w,h){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.imageSmoothingQuality="high";x.drawImage(img,0,0,w,h);return c}
+async function fit(img,w,h,max){
+  for(var step=0;step<8;step++){
+    var c=draw(img,w,h),lo=.1,hi=.92,best=null,b=await blobOf(c,hi);
+    if(b&&b.size<=max)return {b:b,w:w,h:h,q:hi};
+    for(var i=0;i<8;i++){var m=(lo+hi)/2,x=await blobOf(c,m);if(x&&x.size<=max){best=x;lo=m}else hi=m}
+    if(best)return {b:best,w:w,h:h,q:lo};
+    w=Math.max(20,Math.round(w*.85));h=Math.max(20,Math.round(h*.85));
+  }
+  return null;
+}
+async function run(){
+  Tool.msg("","");
+  var f=$("file").files[0],kb=parseFloat($("kb").value),mw=$("mw").value?parseInt($("mw").value,10):0;
+  if(!f){Tool.msg("err",Tool.t("e_file"));return}
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){Tool.msg("err",Tool.t("e_type"));return}
+  if(f.size>30*1048576){Tool.msg("err",Tool.t("e_big"));return}
+  if(!(kb>=5&&kb<=5000)){Tool.msg("err",Tool.t("e_kb"));return}
+  if($("mw").value&&!(mw>=50&&mw<=8000)){Tool.msg("err",Tool.t("e_mw"));return}
+  $("go").disabled=true;
+  try{
+    var img;try{img=await load(f)}catch(e){Tool.msg("err",Tool.t("e_load"));return}
+    var w=img.naturalWidth,h=img.naturalHeight;
+    if(mw&&w>mw){h=Math.round(h*mw/w);w=mw}
+    var r=await fit(img,w,h,Math.floor(kb*1024));
+    if(!r){Tool.msg("err",Tool.t("e_hard"));return}
+    res={b:r.b,name:f.name.replace(/\.[^.]+$/,"")+"_compressed.jpg"};
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(r.b);
+    var im=document.createElement("img");im.src=url;im.alt="";$("pv").innerHTML="";$("pv").appendChild(im);
+    $("so").textContent=Tool.kb(f.size)+" KB";$("sn").textContent=Tool.kb(r.b.size)+" KB";$("sd").textContent=r.w+" × "+r.h;$("st").hidden=false;$("dl").disabled=false;
+    Tool.msg("ok",Tool.t("ok",{n:Tool.kb(r.b.size)}));
+  }catch(e){Tool.msg("err",Tool.t("e_work"))}finally{$("go").disabled=false}
+}
+$("go").addEventListener("click",run);
+$("dl").addEventListener("click",function(){if(res)Tool.download(res.b,res.name)});
+$("rs").addEventListener("click",function(){$("file").value="";$("kb").value=100;$("mw").value="";res=null;if(url)URL.revokeObjectURL(url);url=null;$("pv").innerHTML='<span class="empty" style="background:var(--card);border-radius:.5rem">'+(Tool.lang()==="hi"?"रिज़ल्ट यहाँ दिखेगा":"Your result will appear here")+'</span>';$("st").hidden=true;$("dl").disabled=true;Tool.msg("","")});
+});
+</script>
+</body>
+</html>

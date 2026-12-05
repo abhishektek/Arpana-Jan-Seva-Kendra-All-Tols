@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo & Signature Resizer – फोटो और सिग्नेचर KB साइज़ में बदलें | Arpana Jan Seva Kendra</title>
+<meta name="description" content="Free online photo and signature resizer. Resize and compress image to exact pixel size and KB limit for SSC, bank, railway and government forms. फोटो और सिग्नेचर को फॉर्म के साइज़ में बदलें। Arpana Jan Seva Kendra.">
+<meta name="keywords" content="photo resizer, signature resizer, image compress to KB, form photo size, फोटो साइज़, Arpana Jan Seva Kendra">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Photo & Signature Resizer | Arpana Jan Seva Kendra">
+<meta property="og:description" content="Resize photo and signature to exact pixels and KB size. Works in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  /* Change these 6 values to match the main website */
+  --brand:#1b3f77;
+  --brand-dark:#122c55;
+  --accent:#e8821e;
+  --bg:#f4f6fa;
+  --card:#ffffff;
+  --text:#1c2433;
+  --muted:#5d6a80;
+  --line:#d9dfea;
+  --ok:#17803d;
+  --err:#b42318;
+  --font:"Noto Sans Devanagari","Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10151f;--card:#18202e;--text:#e8edf6;--muted:#9aa7bd;--line:#2b3649;--brand:#6c9be0;--brand-dark:#4f80c9;--ok:#4cc27a;--err:#ff8b7e}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6}
+.top{background:var(--brand-dark);color:#fff}
+.top .in{max-width:980px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a.home{color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.45);padding:8px 14px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.top a.home:hover,.top a.home:focus-visible{background:rgba(255,255,255,.14)}
+.brandname{font-weight:700;font-size:1rem}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:8px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#1c1200;font-weight:700}
+header.hero{background:var(--brand);color:#fff;border-bottom:5px solid var(--accent)}
+header.hero .in{max-width:980px;margin:auto;padding:28px 16px 30px}
+h1{margin:0 0 8px;font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.25}
+header.hero p{margin:0;max-width:62ch;opacity:.93}
+main{max-width:980px;margin:22px auto;padding:0 16px 40px;display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:860px){main{grid-template-columns:1fr 1fr;align-items:start}}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+h2{margin:0 0 12px;font-size:1.15rem;color:var(--brand)}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:.95rem}
+input[type=number],select{width:100%;padding:10px 12px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px}
+input[type=file]{width:100%;padding:12px;border:2px dashed var(--line);border-radius:8px;background:var(--bg);font:inherit;color:var(--text)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button.b{font:inherit;font-weight:600;padding:11px 18px;border-radius:8px;border:1px solid var(--brand);cursor:pointer;min-height:44px;background:var(--card);color:var(--brand)}
+button.b.primary{background:var(--brand);color:#fff}
+button.b.primary:hover{background:var(--brand-dark)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.msg{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:.93rem;display:none}
+.msg.err{display:block;background:rgba(180,35,24,.1);color:var(--err);border:1px solid var(--err)}
+.msg.ok{display:block;background:rgba(23,128,61,.1);color:var(--ok);border:1px solid var(--ok)}
+.msg.warn{display:block;background:rgba(232,130,30,.12);color:var(--text);border:1px solid var(--accent)}
+.preview{display:flex;align-items:center;justify-content:center;min-height:200px;background:
+ repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/16px 16px;border:1px solid var(--line);border-radius:8px;padding:10px}
+.preview img{max-width:100%;max-height:320px;display:block;background:#fff}
+.preview .empty{background:var(--card);padding:8px 12px;border-radius:6px;color:var(--muted);text-align:center;font-size:.92rem}
+dl.stats{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:.95rem}
+dl.stats dt{color:var(--muted)}
+dl.stats dd{margin:0;font-weight:600}
+.note{max-width:980px;margin:0 auto 30px;padding:0 16px;color:var(--muted);font-size:.88rem}
+footer{background:var(--brand-dark);color:#fff;text-align:center;padding:16px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <a class="home" href="../index.html" data-i18n="home">← होम पर वापस जाएँ</a>
+    <span class="brandname">Arpana Jan Seva Kendra</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lhi" aria-pressed="true">हिंदी</button>
+      <button type="button" id="len" aria-pressed="false">English</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="in">
+    <h1 data-i18n="h1">फोटो और सिग्नेचर रिसाइज़र</h1>
+    <p data-i18n="intro">फॉर्म में माँगे गए साइज़ (pixel और KB) में फोटो या सिग्नेचर तैयार करें। सब कुछ आपके फोन या कंप्यूटर में ही होता है, फोटो कहीं अपलोड नहीं होती।</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1" data-i18n="h_input">1. फोटो चुनें और साइज़ भरें</h2>
+
+    <label for="file" data-i18n="l_file">फोटो या सिग्नेचर की फाइल (JPG, PNG, WEBP)</label>
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+
+    <label for="preset" data-i18n="l_preset">फॉर्म का प्रकार</label>
+    <select id="preset">
+      <option value="photo1">Photo – 100×120 px, 20–50 KB</option>
+      <option value="sign1">Signature – 140×60 px, 10–20 KB</option>
+      <option value="photo2">Photo – 200×230 px, 20–50 KB</option>
+      <option value="sign2">Signature – 256×64 px, 10–30 KB</option>
+      <option value="photo3">Photo – 413×531 px (35×45 mm), 20–100 KB</option>
+      <option value="custom" data-i18n="o_custom">अपना साइज़ (Custom)</option>
+    </select>
+    <p class="hint" data-i18n="h_preset">फॉर्म की नोटिस में लिखा साइज़ एक बार ज़रूर मिला लें, अलग-अलग भर्ती में अलग हो सकता है।</p>
+
+    <div class="row">
+      <div><label for="w" data-i18n="l_w">चौड़ाई (px)</label><input type="number" id="w" min="20" max="4000" inputmode="numeric"></div>
+      <div><label for="h" data-i18n="l_h">ऊँचाई (px)</label><input type="number" id="h" min="20" max="4000" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label for="minkb" data-i18n="l_min">कम से कम (KB)</label><input type="number" id="minkb" min="0" max="5000" inputmode="numeric"></div>
+      <div><label for="maxkb" data-i18n="l_max">ज़्यादा से ज़्यादा (KB)</label><input type="number" id="maxkb" min="2" max="5000" inputmode="numeric"></div>
+    </div>
+
+    <label for="fit" data-i18n="l_fit">फोटो को कैसे फिट करें</label>
+    <select id="fit">
+      <option value="crop" data-i18n="o_crop">बीच से क्रॉप करें (सुझाव)</option>
+      <option value="contain" data-i18n="o_contain">पूरी फोटो रखें, सफेद किनारे जोड़ें</option>
+      <option value="stretch" data-i18n="o_stretch">खींचकर फिट करें</option>
+    </select>
+
+    <div class="btns">
+      <button type="button" class="b primary" id="go" data-i18n="b_go">रिसाइज़ करें</button>
+      <button type="button" class="b" id="reset" data-i18n="b_reset">रीसेट</button>
+    </div>
+    <div id="msg" class="msg" role="alert" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <h2 id="s2" data-i18n="h_result">2. रिज़ल्ट</h2>
+    <div class="preview" id="preview"><span class="empty" data-i18n="empty">रिज़ल्ट यहाँ दिखेगा</span></div>
+    <dl class="stats" id="stats" hidden>
+      <dt data-i18n="s_orig">पुरानी फाइल</dt><dd id="so">-</dd>
+      <dt data-i18n="s_new">नई फाइल</dt><dd id="sn">-</dd>
+      <dt data-i18n="s_dim">साइज़</dt><dd id="sd">-</dd>
+      <dt data-i18n="s_q">क्वालिटी</dt><dd id="sq">-</dd>
+    </dl>
+    <div class="btns">
+      <button type="button" class="b primary" id="dl" disabled data-i18n="b_dl">डाउनलोड करें</button>
+      <button type="button" class="b" id="cp" disabled data-i18n="b_cp">इमेज कॉपी करें</button>
+    </div>
+  </section>
+</main>
+
+<p class="note" data-i18n="note">गोपनीयता: फोटो आपके ब्राउज़र में ही प्रोसेस होती है और किसी सर्वर पर नहीं भेजी जाती। कोई बाहरी सेवा ज़रूरी नहीं है। आउटपुट JPG फॉर्मेट में बनता है।</p>
+
+<footer>© Arpana Jan Seva Kendra</footer>
+
+<script>
+(function(){
+"use strict";
+
+var T={
+hi:{
+ home:"← होम पर वापस जाएँ",
+ title:"फोटो और सिग्नेचर रिसाइज़र – फॉर्म साइज़ में बदलें | Arpana Jan Seva Kendra",
+ h1:"फोटो और सिग्नेचर रिसाइज़र",
+ intro:"फॉर्म में माँगे गए साइज़ (pixel और KB) में फोटो या सिग्नेचर तैयार करें। सब कुछ आपके फोन या कंप्यूटर में ही होता है, फोटो कहीं अपलोड नहीं होती।",
+ h_input:"1. फोटो चुनें और साइज़ भरें", l_file:"फोटो या सिग्नेचर की फाइल (JPG, PNG, WEBP)",
+ l_preset:"फॉर्म का प्रकार", o_custom:"अपना साइज़ (Custom)",
+ h_preset:"फॉर्म की नोटिस में लिखा साइज़ एक बार ज़रूर मिला लें, अलग-अलग भर्ती में अलग हो सकता है।",
+ l_w:"चौड़ाई (px)", l_h:"ऊँचाई (px)", l_min:"कम से कम (KB)", l_max:"ज़्यादा से ज़्यादा (KB)",
+ l_fit:"फोटो को कैसे फिट करें", o_crop:"बीच से क्रॉप करें (सुझाव)", o_contain:"पूरी फोटो रखें, सफेद किनारे जोड़ें", o_stretch:"खींचकर फिट करें",
+ b_go:"रिसाइज़ करें", b_reset:"रीसेट", h_result:"2. रिज़ल्ट", empty:"रिज़ल्ट यहाँ दिखेगा",
+ s_orig:"पुरानी फाइल", s_new:"नई फाइल", s_dim:"साइज़", s_q:"क्वालिटी",
+ b_dl:"डाउनलोड करें", b_cp:"इमेज कॉपी करें",
+ note:"गोपनीयता: फोटो आपके ब्राउज़र में ही प्रोसेस होती है और किसी सर्वर पर नहीं भेजी जाती। कोई बाहरी सेवा ज़रूरी नहीं है। आउटपुट JPG फॉर्मेट में बनता है।",
+ e_nofile:"पहले फोटो या सिग्नेचर की फाइल चुनें।",
+ e_type:"सिर्फ JPG, PNG या WEBP फाइल चुनें।",
+ e_big:"फाइल 25 MB से बड़ी है। कृपया छोटी फाइल चुनें।",
+ e_wh:"चौड़ाई और ऊँचाई 20 से 4000 pixel के बीच भरें।",
+ e_max:"ज़्यादा से ज़्यादा KB कम से कम 2 होना चाहिए।",
+ e_min:"कम से कम KB, ज़्यादा से ज़्यादा KB से बड़ा नहीं हो सकता।",
+ e_load:"यह फाइल खुल नहीं पाई। कोई दूसरी फोटो चुनें।",
+ e_small:"इस साइज़ पर {max} KB की सीमा तक पहुँचना मुश्किल है। pixel साइज़ या सीमा बढ़ाकर दोबारा कोशिश करें।",
+ w_min:"फाइल {n} KB की बनी, जो न्यूनतम {min} KB से कम है। ज़्यादा detail वाली या बड़ी फोटो चुनें, या न्यूनतम KB घटाएँ।",
+ ok:"तैयार! फाइल {n} KB की है और सीमा के अंदर है।",
+ e_work:"प्रोसेस करते समय गड़बड़ हुई। दोबारा कोशिश करें।",
+ copied:"इमेज कॉपी हो गई।",
+ e_copy:"इस ब्राउज़र में कॉपी नहीं हो सकी। डाउनलोड बटन इस्तेमाल करें।",
+ sel:"सिलेक्ट"
+},
+en:{
+ home:"← Back to Home",
+ title:"Photo & Signature Resizer – Resize to Form Size | Arpana Jan Seva Kendra",
+ h1:"Photo & Signature Resizer",
+ intro:"Prepare your photo or signature in the exact pixel and KB size a form asks for. Everything runs on your phone or computer. Your photo is never uploaded.",
+ h_input:"1. Choose a file and set the size", l_file:"Photo or signature file (JPG, PNG, WEBP)",
+ l_preset:"Form type", o_custom:"Custom size",
+ h_preset:"Check the size in your form notice once. It can differ between recruitments.",
+ l_w:"Width (px)", l_h:"Height (px)", l_min:"Minimum (KB)", l_max:"Maximum (KB)",
+ l_fit:"How to fit the image", o_crop:"Crop from centre (recommended)", o_contain:"Keep whole image, add white edges", o_stretch:"Stretch to fit",
+ b_go:"Resize image", b_reset:"Reset", h_result:"2. Result", empty:"Your result will appear here",
+ s_orig:"Original file", s_new:"New file", s_dim:"Dimensions", s_q:"Quality",
+ b_dl:"Download", b_cp:"Copy image",
+ note:"Privacy: the image is processed inside your browser and is not sent to any server. No external service is needed. Output is a JPG file.",
+ e_nofile:"Choose a photo or signature file first.",
+ e_type:"Choose a JPG, PNG or WEBP file only.",
+ e_big:"The file is larger than 25 MB. Choose a smaller file.",
+ e_wh:"Enter width and height between 20 and 4000 pixels.",
+ e_max:"Maximum KB must be at least 2.",
+ e_min:"Minimum KB cannot be larger than maximum KB.",
+ e_load:"This file could not be opened. Choose another image.",
+ e_small:"Reaching the {max} KB limit is not possible at this size. Increase the pixel size or the limit and try again.",
+ w_min:"The file came out at {n} KB, below the {min} KB minimum. Use a larger or more detailed image, or lower the minimum KB.",
+ ok:"Done! The file is {n} KB and within the limit.",
+ e_work:"Something went wrong while processing. Please try again.",
+ copied:"Image copied.",
+ e_copy:"Copy is not supported in this browser. Use the Download button.",
+ sel:"Select"
+}};
+
+var PRESETS={
+ photo1:{w:100,h:120,min:20,max:50},
+ sign1:{w:140,h:60,min:10,max:20},
+ photo2:{w:200,h:230,min:20,max:50},
+ sign2:{w:256,h:64,min:10,max:30},
+ photo3:{w:413,h:531,min:20,max:100},
+ custom:null
+};
+
+var $=function(id){return document.getElementById(id)};
+var lang="hi", resultBlob=null, resultURL=null;
+
+function t(k,vars){
+  var s=(T[lang][k]!==undefined?T[lang][k]:k);
+  if(vars){for(var x in vars){s=s.replace("{"+x+"}",vars[x])}}
+  return s;
+}
+function applyLang(l){
+  lang=l;
+  document.documentElement.lang=l==="hi"?"hi":"en";
+  document.title=t("title");
+  var els=document.querySelectorAll("[data-i18n]");
+  for(var i=0;i<els.length;i++){els[i].textContent=t(els[i].getAttribute("data-i18n"))}
+  $("lhi").setAttribute("aria-pressed",l==="hi");
+  $("len").setAttribute("aria-pressed",l==="en");
+  try{localStorage.setItem("ajsk_lang",l)}catch(e){}
+}
+function showMsg(type,text){var m=$("msg");m.className="msg "+type;m.textContent=text}
+function clearMsg(){var m=$("msg");m.className="msg";m.textContent=""}
+function kb(bytes){return (bytes/1024).toFixed(1)}
+
+function setPreset(){
+  var p=PRESETS[$("preset").value];
+  if(!p)return;
+  $("w").value=p.w;$("h").value=p.h;$("minkb").value=p.min;$("maxkb").value=p.max;
+}
+
+function clearResult(){
+  if(resultURL){URL.revokeObjectURL(resultURL)}
+  resultBlob=null;resultURL=null;
+  $("preview").innerHTML='<span class="empty">'+t("empty")+'</span>';
+  $("preview").firstChild.setAttribute("data-i18n","empty");
+  $("stats").hidden=true;
+  $("dl").disabled=true;$("cp").disabled=true;
+}
+
+function loadImage(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){URL.revokeObjectURL(url);res(img)};
+    img.onerror=function(){URL.revokeObjectURL(url);rej()};
+    img.src=url;
+  });
+}
+
+function draw(img,w,h,fit){
+  var c=document.createElement("canvas");c.width=w;c.height=h;
+  var x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,w,h);
+  x.imageSmoothingQuality="high";
+  var iw=img.naturalWidth,ih=img.naturalHeight;
+  if(fit==="stretch"){x.drawImage(img,0,0,w,h)}
+  else{
+    var s=fit==="crop"?Math.max(w/iw,h/ih):Math.min(w/iw,h/ih);
+    var dw=iw*s,dh=ih*s;
+    x.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+  }
+  return c;
+}
+function toBlob(c,q){
+  return new Promise(function(res){c.toBlob(res,"image/jpeg",q)});
+}
+
+/* Find the highest JPEG quality that stays within maxBytes. */
+async function compress(img,w,h,fit,maxBytes){
+  var canvas=draw(img,w,h,fit);
+  var lo=0.05,hi=0.95,best=null,bestQ=0;
+  var first=await toBlob(canvas,hi);
+  if(first&&first.size<=maxBytes){return {blob:first,q:hi}}
+  for(var i=0;i<9;i++){
+    var mid=(lo+hi)/2;
+    var b=await toBlob(canvas,mid);
+    if(b&&b.size<=maxBytes){best=b;bestQ=mid;lo=mid}else{hi=mid}
+  }
+  if(!best){
+    var low=await toBlob(canvas,0.05);
+    if(low&&low.size<=maxBytes){best=low;bestQ=0.05}
+  }
+  return best?{blob:best,q:bestQ}:null;
+}
+
+async function run(){
+  clearMsg();
+  var f=$("file").files[0];
+  if(!f){showMsg("err",t("e_nofile"));return}
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){showMsg("err",t("e_type"));return}
+  if(f.size>25*1024*1024){showMsg("err",t("e_big"));return}
+  var w=parseInt($("w").value,10),h=parseInt($("h").value,10);
+  var mn=parseFloat($("minkb").value||"0"),mx=parseFloat($("maxkb").value);
+  if(!(w>=20&&w<=4000&&h>=20&&h<=4000)){showMsg("err",t("e_wh"));return}
+  if(!(mx>=2)){showMsg("err",t("e_max"));return}
+  if(isNaN(mn)||mn<0)mn=0;
+  if(mn>mx){showMsg("err",t("e_min"));return}
+
+  $("go").disabled=true;
+  try{
+    var img;
+    try{img=await loadImage(f)}catch(e){showMsg("err",t("e_load"));return}
+    var out=await compress(img,w,h,$("fit").value,Math.floor(mx*1024));
+    if(!out){showMsg("err",t("e_small",{max:mx}));clearResult();return}
+    clearResult();
+    resultBlob=out.blob;resultURL=URL.createObjectURL(out.blob);
+    var im=document.createElement("img");im.src=resultURL;im.alt="Result";im.width=w;im.height=h;
+    $("preview").innerHTML="";$("preview").appendChild(im);
+    $("so").textContent=kb(f.size)+" KB";
+    $("sn").textContent=kb(out.blob.size)+" KB";
+    $("sd").textContent=w+" × "+h+" px";
+    $("sq").textContent=Math.round(out.q*100)+"%";
+    $("stats").hidden=false;
+    $("dl").disabled=false;$("cp").disabled=!(navigator.clipboard&&window.ClipboardItem);
+    var n=kb(out.blob.size);
+    if(out.blob.size<mn*1024){showMsg("warn",t("w_min",{n:n,min:mn}))}
+    else{showMsg("ok",t("ok",{n:n}))}
+  }catch(e){showMsg("err",t("e_work"))}
+  finally{$("go").disabled=false}
+}
+
+function download(){
+  if(!resultBlob)return;
+  var a=document.createElement("a");
+  var base=($("file").files[0]&&$("file").files[0].name||"image").replace(/\.[^.]+$/,"");
+  a.href=resultURL;a.download=base+"_"+$("w").value+"x"+$("h").value+".jpg";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+
+async function copyImg(){
+  if(!resultBlob)return;
+  try{
+    /* Clipboard only accepts PNG, so convert the JPG result for copying. */
+    var img=await new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=resultURL});
+    var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
+    c.getContext("2d").drawImage(img,0,0);
+    var png=await new Promise(function(r){c.toBlob(r,"image/png")});
+    await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
+    showMsg("ok",t("copied"));
+  }catch(e){showMsg("err",t("e_copy"))}
+}
+
+function resetAll(){
+  $("file").value="";$("preset").value="photo1";$("fit").value="crop";
+  setPreset();clearResult();clearMsg();
+}
+
+$("lhi").addEventListener("click",function(){applyLang("hi")});
+$("len").addEventListener("click",function(){applyLang("en")});
+$("preset").addEventListener("change",setPreset);
+["w","h","minkb","maxkb"].forEach(function(id){
+  $(id).addEventListener("input",function(){$("preset").value="custom"});
+});
+$("go").addEventListener("click",run);
+$("reset").addEventListener("click",resetAll);
+$("dl").addEventListener("click",download);
+$("cp").addEventListener("click",copyImg);
+
+var saved="hi";
+try{saved=localStorage.getItem("ajsk_lang")||"hi"}catch(e){}
+applyLang(saved==="en"?"en":"hi");
+setPreset();
+})();
+</script>
+</body>
+</html>

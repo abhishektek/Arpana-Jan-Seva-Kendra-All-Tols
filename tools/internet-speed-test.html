@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f5c">
+<title>Internet Speed Test – इंटरनेट स्पीड जांचें | Arpana Jan Seva Kendra</title>
+<meta name="description" content="Free internet speed test. Check download speed, upload speed and ping in Mbps from your browser. इंटरनेट स्पीड जांचें।">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Internet Speed Test – इंटरनेट स्पीड जांचें | Arpana Jan Seva Kendra">
+<meta property="og:description" content="Free internet speed test. Check download speed, upload speed and ping in Mbps from your browser. इंटरनेट स्पीड जांचें।">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<div class="tbar"><div class="wrap">
+  <a class="home" href="../index.html" data-i18n="home">← होम पर वापस जाएँ</a>
+  <span class="bn">Arpana <b>Jan Seva Kendra</b></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lhi" aria-pressed="true">हिंदी</button><button type="button" id="len" aria-pressed="false">English</button></div>
+</div></div>
+<header class="hero"><div class="wrap"><h1 data-i18n="h1">इंटरनेट स्पीड टेस्ट</h1><p data-i18n="intro">अपने इंटरनेट की डाउनलोड स्पीड, अपलोड स्पीड और पिंग जाँचें। टेस्ट में लगभग 10 से 20 सेकंड लगते हैं।</p></div></header>
+<main class="wrap">
+<div class="two">
+<section class="card"><h2 data-i18n="h_t">टेस्ट शुरू करें</h2>
+<div class="stats"><div class="st"><small data-i18n="s_dl">डाउनलोड (Mbps)</small><b id="vd">-</b></div><div class="st"><small data-i18n="s_ul">अपलोड (Mbps)</small><b id="vu">-</b></div><div class="st"><small data-i18n="s_pg">पिंग (ms)</small><b id="vp">-</b></div></div>
+<div class="bar"><i id="pb"></i></div><p class="hint" id="ph" aria-live="polite"></p>
+<div class="btns"><button type="button" class="b p" id="go" data-i18n="b_go">टेस्ट शुरू करें</button><button type="button" class="b" id="rs" data-i18n="reset">रीसेट</button></div>
+<div id="msg" class="msg" role="alert"></div></section>
+<section class="card"><h2 data-i18n="h_i">जानकारी</h2>
+<p data-i18n="i1">इस टेस्ट के लिए ब्राउज़र को इंटरनेट से डेटा भेजना और लेना पड़ता है, इसलिए यह पूरी तरह ऑफलाइन नहीं चल सकता।</p>
+<p class="note" data-i18n="i2">बाहरी सेवा: टेस्ट Cloudflare के speed.cloudflare.com सर्वर का इस्तेमाल करता है। सिर्फ टेस्ट वाला खाली डेटा भेजा और लिया जाता है, आपकी कोई निजी जानकारी नहीं। टेस्ट में करीब 50 MB तक डेटा खर्च हो सकता है, इसलिए मोबाइल डेटा पर सोचकर चलाएँ।</p></section></div>
+</main>
+<footer data-i18n="foot">© Arpana Jan Seva Kendra</footer>
+<script src="assets/tools.js"></script>
+<script>
+Tool.init({
+hi:{p0:"पिंग जाँच रहे हैं...",p1:"डाउनलोड स्पीड जाँच रहे हैं...",p2:"अपलोड स्पीड जाँच रहे हैं...",done:"टेस्ट पूरा हुआ।",e_off:"इंटरनेट बंद लगता है। कनेक्शन जाँचकर दोबारा कोशिश करें।",e_fail:"टेस्ट सर्वर से जुड़ नहीं सका। थोड़ी देर बाद फिर कोशिश करें। कुछ नेटवर्क या ऐड-ब्लॉकर इसे रोक देते हैं।",e_run:"टेस्ट चल रहा है, थोड़ा रुकें।"},
+en:{title:"Internet Speed Test – Check Download, Upload and Ping | Arpana Jan Seva Kendra",h1:"Internet Speed Test",intro:"Check your internet download speed, upload speed and ping. The test takes about 10 to 20 seconds.",h_t:"Start the test",s_dl:"Download (Mbps)",s_ul:"Upload (Mbps)",s_pg:"Ping (ms)",b_go:"Start test",h_i:"Good to know",i1:"The test needs your browser to send and receive data over the internet, so it cannot run fully offline.",i2:"External service: the test uses Cloudflare's speed.cloudflare.com server. Only blank test data is sent and received, no personal information. It can use up to about 50 MB of data, so run it carefully on mobile data.",p0:"Checking ping...",p1:"Checking download speed...",p2:"Checking upload speed...",done:"Test complete.",e_off:"You seem to be offline. Check the connection and try again.",e_fail:"Could not reach the test server. Try again later. Some networks or ad-blockers block it.",e_run:"The test is running, please wait."}
+},function(){
+var $=Tool.$,U="https://speed.cloudflare.com",busy=false;
+function bar(p){$("pb").style.width=p+"%"}
+function ctl(ms){var c=new AbortController();setTimeout(function(){c.abort()},ms);return c}
+async function ping(){var t=[];for(var i=0;i<5;i++){var s=performance.now();await fetch(U+"/__down?bytes=0&r="+Math.random(),{cache:"no-store"});t.push(performance.now()-s);bar(4*(i+1))}t.sort(function(a,b){return a-b});return t[2]}
+async function down(){
+  var c=ctl(14000),s=performance.now(),got=0,mbps=0;
+  try{
+    var r=await fetch(U+"/__down?bytes=40000000&r="+Math.random(),{cache:"no-store",signal:c.signal}),rd=r.body.getReader();
+    for(;;){var x=await rd.read();if(x.done)break;got+=x.value.length;var sec=(performance.now()-s)/1000;mbps=got*8/sec/1e6;if(sec>.4)$("vd").textContent=mbps.toFixed(1);bar(20+Math.min(40,sec*4));if(sec>8){c.abort();break}}
+  }catch(e){if(e.name!=="AbortError")throw e}
+  var sec2=(performance.now()-s)/1000;return got*8/sec2/1e6;
+}
+async function up(){
+  var data=new Blob([new Uint8Array(5000000)]),s=performance.now();
+  var r=await fetch(U+"/__up",{method:"POST",body:data,signal:ctl(15000).signal});await r.text();
+  return 5000000*8/((performance.now()-s)/1000)/1e6;
+}
+$("go").addEventListener("click",async function(){
+  if(busy){Tool.msg("warn",Tool.t("e_run"));return}
+  if(navigator.onLine===false){Tool.msg("err",Tool.t("e_off"));return}
+  busy=true;$("go").disabled=true;Tool.msg("","");["vd","vu","vp"].forEach(function(i){$(i).textContent="-"});bar(0);
+  try{
+    $("ph").textContent=Tool.t("p0");$("vp").textContent=Math.round(await ping());
+    $("ph").textContent=Tool.t("p1");var d=await down();$("vd").textContent=d.toFixed(1);bar(70);
+    $("ph").textContent=Tool.t("p2");$("vu").textContent=(await up()).toFixed(1);bar(100);
+    $("ph").textContent="";Tool.msg("ok",Tool.t("done"));
+  }catch(e){bar(0);$("ph").textContent="";Tool.msg("err",Tool.t(navigator.onLine===false?"e_off":"e_fail"))}
+  finally{busy=false;$("go").disabled=false}
+});
+$("rs").addEventListener("click",function(){if(busy)return;["vd","vu","vp"].forEach(function(i){$(i).textContent="-"});bar(0);$("ph").textContent="";Tool.msg("","")});
+});
+</script>
+</body>
+</html>

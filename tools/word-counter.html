@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f5c">
+<title>Word Counter – शब्द और अक्षर गिनती टूल | Arpana Jan Seva Kendra</title>
+<meta name="description" content="Free online word counter. Count words, characters, sentences, paragraphs and reading time. Works with Hindi and English text. शब्दों की गिनती करें।">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Word Counter – शब्द और अक्षर गिनती टूल | Arpana Jan Seva Kendra">
+<meta property="og:description" content="Free online word counter. Count words, characters, sentences, paragraphs and reading time. Works with Hindi and English text. शब्दों की गिनती करें।">
+<link rel="stylesheet" href="assets/tools.css">
+</head>
+<body>
+<div class="tbar"><div class="wrap">
+  <a class="home" href="../index.html" data-i18n="home">← होम पर वापस जाएँ</a>
+  <span class="bn">Arpana <b>Jan Seva Kendra</b></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lhi" aria-pressed="true">हिंदी</button><button type="button" id="len" aria-pressed="false">English</button></div>
+</div></div>
+<header class="hero"><div class="wrap"><h1 data-i18n="h1">वर्ड काउंटर</h1><p data-i18n="intro">टेक्स्ट लिखें या पेस्ट करें। शब्द, अक्षर, वाक्य और पैराग्राफ की गिनती तुरंत दिखेगी। हिंदी और English दोनों चलते हैं।</p></div></header>
+<main class="wrap">
+<section class="card"><h2 data-i18n="h_in">अपना टेक्स्ट यहाँ लिखें</h2>
+<label class="lb" for="tx" style="margin-top:0"><span class="sr" data-i18n="h_in">अपना टेक्स्ट यहाँ लिखें</span></label>
+<textarea id="tx" style="min-height:12rem" data-i18n-ph="ph" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें..."></textarea>
+<div class="stats" style="margin-top:.9rem">
+<div class="st"><small data-i18n="s_w">शब्द</small><b id="w">0</b></div>
+<div class="st"><small data-i18n="s_c">अक्षर</small><b id="c">0</b></div>
+<div class="st"><small data-i18n="s_cn">बिना स्पेस अक्षर</small><b id="cn">0</b></div>
+<div class="st"><small data-i18n="s_s">वाक्य</small><b id="s">0</b></div>
+<div class="st"><small data-i18n="s_p">पैराग्राफ</small><b id="p">0</b></div>
+<div class="st"><small data-i18n="s_r">पढ़ने का समय</small><b id="r">0</b></div></div>
+<div class="btns"><button type="button" class="b" id="cp" data-i18n="copy">कॉपी करें</button><button type="button" class="b" id="dl" data-i18n="dl">डाउनलोड करें</button><button type="button" class="b" id="rs" data-i18n="reset">रीसेट</button></div>
+<div id="msg" class="msg" role="alert"></div></section>
+</main>
+<footer data-i18n="foot">© Arpana Jan Seva Kendra</footer>
+<script src="assets/tools.js"></script>
+<script>
+Tool.init({
+hi:{e_empty:"पहले कुछ टेक्स्ट लिखें।",min:"{n} मिनट",lt:"1 मिनट से कम"},
+en:{title:"Word Counter – Count Words and Characters Online | Arpana Jan Seva Kendra",h1:"Word Counter",intro:"Type or paste your text. Words, characters, sentences and paragraphs are counted instantly. Works with Hindi and English.",h_in:"Write your text here",ph:"Type or paste your text here...",s_w:"Words",s_c:"Characters",s_cn:"Characters (no spaces)",s_s:"Sentences",s_p:"Paragraphs",s_r:"Reading time",e_empty:"Write some text first.",min:"{n} min",lt:"Under 1 min"}
+},function(){
+var $=Tool.$;
+function count(){
+  var t=$("tx").value,tr=t.trim(),w=tr?tr.split(/\s+/).length:0;
+  var sn=(t.match(/[^.!?।\n]+[.!?।]*/g)||[]).filter(function(x){return x.replace(/[.!?।\s]/g,"")}).length;
+  var pa=t.split(/\n\s*\n/).filter(function(x){return x.trim()}).length;
+  $("w").textContent=w;$("c").textContent=t.length;$("cn").textContent=t.replace(/\s/g,"").length;$("s").textContent=sn;$("p").textContent=pa;
+  $("r").textContent=w===0?"0":(w<200?Tool.t("lt"):Tool.t("min",{n:Math.ceil(w/200)}));
+}
+$("tx").addEventListener("input",count);
+$("cp").addEventListener("click",function(){if(!$("tx").value.trim()){Tool.msg("err",Tool.t("e_empty"));return}Tool.copy($("tx").value)});
+$("dl").addEventListener("click",function(){if(!$("tx").value.trim()){Tool.msg("err",Tool.t("e_empty"));return}Tool.download(new Blob([$("tx").value],{type:"text/plain;charset=utf-8"}),"text.txt")});
+$("rs").addEventListener("click",function(){$("tx").value="";count();Tool.msg("","");$("tx").focus()});
+Tool.onLang=count;count();
+});
+</script>
+</body>
+</html>
