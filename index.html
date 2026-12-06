@@ -170,6 +170,15 @@ ul{list-style:none;margin:0;padding:0}
 .top-btn{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:2.875rem;height:2.875rem;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:1.3rem;display:none;place-items:center;box-shadow:0 0.5rem 1.25rem rgba(10,31,92,.35);z-index:40}
 .top-btn.show{display:grid}
 
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem}
+.fcard{--c:#1646d6;display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--line);border-left:.3rem solid var(--c);border-radius:var(--r);padding:1rem;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s;min-width:0}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(10,31,92,.14)}
+.fcard .ic{width:3.6rem;height:3.6rem;flex:none;border-radius:1rem;display:grid;place-items:center;font-size:2rem;color:var(--c);background:#eef2ff;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.fcard b{display:block;font-size:1.05rem;line-height:1.25}
+.fcard small{display:block;color:var(--muted);font-size:.84rem;margin-top:.15rem}
+.fcard .go{margin-left:auto;color:var(--c);font-size:1.4rem;flex:none}
+@media(max-width:940px){.feat{grid-template-columns:1fr}}
+
 /* responsive */
 @media(max-width:1100px){.cats{grid-template-columns:repeat(4,1fr)}.tools{grid-template-columns:repeat(3,1fr)}.fg{grid-template-columns:1fr 1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
 @media(max-width:940px){
@@ -294,6 +303,9 @@ img,svg{max-width:100%}
     <div class="dd">
       <button type="button" aria-expanded="false" aria-haspopup="true">All Tools <svg class="i"><use href="#chev"/></svg></button>
       <div class="menu">
+        <a href="tools/passport-photo-maker.html"><svg class="i"><use href="#camera"/></svg> Passport Photo Maker</a>
+        <a href="tools/image-to-pdf.html"><svg class="i"><use href="#pdf"/></svg> Image to PDF</a>
+        <a href="tools/image-pdf-to-kb.html"><svg class="i"><use href="#compress"/></svg> Image / PDF to KB</a>
         <a href="tools/photo-signature-resizer.html"><svg class="i"><use href="#crop"/></svg> Photo Resizer</a>
         <a href="tools/pdf-merge.html"><svg class="i"><use href="#merge"/></svg> PDF Merge</a>
         <a href="tools/image-compressor.html"><svg class="i"><use href="#compress"/></svg> Image Compressor</a>
@@ -358,11 +370,17 @@ img,svg{max-width:100%}
 </section>
 
 <main class="wrap" id="tools">
+  <div class="shead"><h2>Top Tools</h2><p>सबसे ज़्यादा काम आने वाले टूल्स</p></div>
+  <div class="feat">
+    <a class="fcard" style="--c:#1d7fe0" href="tools/passport-photo-maker.html" data-k="passport photo maker background remove पासपोर्ट फोटो 4x6 print प्रिंट"><span class="ic"><svg class="i"><use href="#camera"/></svg></span><span><b>Passport Photo Maker</b><small>फोटो बनाएं, बैकग्राउंड हटाएं, 4×6 प्रिंट शीट</small></span><svg class="i go"><use href="#arrow"/></svg></a>
+    <a class="fcard" style="--c:#e02424" href="tools/image-to-pdf.html" data-k="image to pdf converter jpg png फोटो से पीडीएफ"><span class="ic"><svg class="i"><use href="#pdf"/></svg></span><span><b>Image to PDF</b><small>कई फोटो से एक PDF बनाएं</small></span><svg class="i go"><use href="#arrow"/></svg></a>
+    <a class="fcard" style="--c:#12a150" href="tools/image-pdf-to-kb.html" data-k="image to kb pdf to kb compress reduce size साइज़ केबी छोटा"><span class="ic"><svg class="i"><use href="#compress"/></svg></span><span><b>Image / PDF to KB</b><small>फोटो और PDF को अपने KB में घटाएं</small></span><svg class="i go"><use href="#arrow"/></svg></a>
+  </div>
   <div class="shead"><h2>Our Popular Categories</h2><p>सभी टूल्स एक ही जगह पर – अपनी जरूरत के अनुसार चुनें</p></div>
   <div class="cats">
-    <a class="cat" style="--c:#1d7fe0" href="tools/photo-signature-resizer.html"><span class="ic"><svg class="i"><use href="#camera"/></svg></span><b>Photo Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
-    <a class="cat" style="--c:#e02424" href="tools/pdf-merge.html"><span class="ic"><svg class="i"><use href="#pdf"/></svg></span><b>PDF Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
-    <a class="cat" style="--c:#12a150" href="tools/image-compressor.html"><span class="ic"><svg class="i"><use href="#image"/></svg></span><b>Image Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#1d7fe0" href="tools/passport-photo-maker.html"><span class="ic"><svg class="i"><use href="#camera"/></svg></span><b>Photo Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#e02424" href="tools/image-to-pdf.html"><span class="ic"><svg class="i"><use href="#pdf"/></svg></span><b>PDF Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
+    <a class="cat" style="--c:#12a150" href="tools/image-pdf-to-kb.html"><span class="ic"><svg class="i"><use href="#image"/></svg></span><b>Image Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
     <a class="cat" style="--c:#7c3aed" href="tools/text-case-converter.html"><span class="ic"><svg class="i"><use href="#text"/></svg></span><b>Text Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
     <a class="cat" style="--c:#f07a10" href="tools/password-generator.html"><span class="ic"><svg class="i"><use href="#lock"/></svg></span><b>Password Tools</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
     <a class="cat" style="--c:#0f9d58" href="tools/age-calculator.html"><span class="ic"><svg class="i"><use href="#calc"/></svg></span><b>Calculator</b><span class="pill">View Tools <svg class="i"><use href="#arrow"/></svg></span></a>
@@ -477,7 +495,7 @@ nav.addEventListener("click",function(e){if(e.target.closest(".menu a")||(e.targ
 window.addEventListener("resize",function(){if(window.innerWidth>940)closeAll()});
 
 /* Tool search */
-var q=$("q"),cards=document.querySelectorAll("#toolgrid .tool"),nores=$("nores");
+var q=$("q"),cards=document.querySelectorAll("#toolgrid .tool, .feat .fcard"),nores=$("nores");
 function filter(){
   var v=q.value.trim().toLowerCase(),n=0;
   cards.forEach(function(c){
